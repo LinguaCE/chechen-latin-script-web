@@ -1,0 +1,75 @@
+﻿CHECHEN LATIN SCRIPT - LICENSE
+Copyright 2026 LinguaCE. All rights reserved.
+Applies to version 3.0.0 and later of the extension and of the website, both called "the extension" below.
+(Version française plus bas.)
+
+1. You may
+   - install and use the extension free of charge, for personal, school or professional purposes;
+   - use, publish and sell the texts you convert with it. They remain yours: LinguaCE claims no right to them.
+
+2. You may not, without written permission from LinguaCE
+   - copy, modify, republish or sell the extension or parts of it, or use them in another product;
+   - try to obtain or rebuild the conversion engine, for example by extracting it or by sending large numbers of
+     automated requests to the server;
+   - use the conversion server other than through products of LinguaCE;
+   - use the names or logos "LinguaCE" and "Chechen Latin Script" in a way that suggests that LinguaCE is behind
+     another product.
+   Nothing here limits the rights that the law gives you and that a contract cannot remove.
+
+3. The conversion engine
+   The engine, its rules and its word lists are not included in the extension. They run on the LinguaCE server and are
+   private. The 1992 Latin alphabet itself belongs to everyone.
+
+4. Components made by others
+   Some files were not made by LinguaCE: the fonts and the image reader. They keep their own licenses, listed in
+   THIRD_PARTY_NOTICES.txt and in the folder "ocr". Section 2 does not apply to them.
+
+5. Earlier versions
+   Versions published before 3.0.0 under the Apache License 2.0 remain available under that license.
+
+6. No guarantee
+   The extension is provided as it is, free of charge. A conversion can contain errors: check important texts. The server
+   can be interrupted or stopped. As far as the law allows, LinguaCE is not liable for damage resulting from the use of
+   the extension.
+
+Contact: linguachechen@gmail.com
+
+------------------------------------------------------------------------------------------------------------------------
+
+CHECHEN LATIN SCRIPT - LICENCE
+Copyright 2026 LinguaCE. Tous droits réservés.
+S'applique à la version 3.0.0 et aux suivantes de l'extension et du site web, appelés tous deux « l'extension » ci-dessous.
+
+1. Vous pouvez
+   - installer et utiliser l'extension gratuitement, pour un usage personnel, scolaire ou professionnel ;
+   - utiliser, publier et vendre les textes que vous convertissez avec elle. Ils restent à vous : LinguaCE ne réclame
+     aucun droit dessus.
+
+2. Vous ne pouvez pas, sans autorisation écrite de LinguaCE
+   - copier, modifier, republier ou vendre l'extension ou des parties de l'extension, ni les utiliser dans un autre
+     produit ;
+   - chercher à obtenir ou à reconstruire le moteur de conversion, par exemple en l'extrayant ou en envoyant au serveur
+     un grand nombre de demandes automatiques ;
+   - utiliser le serveur de conversion autrement que par les produits de LinguaCE ;
+   - utiliser les noms ou les logos « LinguaCE » et « Chechen Latin Script » d'une façon qui laisse croire que LinguaCE
+     est à l'origine d'un autre produit.
+   Rien ici ne limite les droits que la loi vous donne et qu'un contrat ne peut pas retirer.
+
+3. Le moteur de conversion
+   Le moteur, ses règles et ses listes de mots ne sont pas dans l'extension. Ils fonctionnent sur le serveur de LinguaCE
+   et sont privés. L'alphabet latin de 1992, lui, appartient à tout le monde.
+
+4. Éléments faits par d'autres
+   Certains fichiers n'ont pas été faits par LinguaCE : les polices et le lecteur d'images. Ils
+   gardent leur propre licence, indiquée dans THIRD_PARTY_NOTICES.txt et dans le dossier « ocr ». La section 2 ne
+   s'applique pas à eux.
+
+5. Versions précédentes
+   Les versions publiées avant la 3.0.0 sous licence Apache 2.0 restent disponibles sous cette licence.
+
+6. Pas de garantie
+   L'extension est fournie telle quelle, gratuitement. Une conversion peut contenir des erreurs : vérifiez les textes
+   importants. Le serveur peut être interrompu ou arrêté. Dans les limites permises par la loi, LinguaCE n'est pas
+   responsable des dommages liés à l'utilisation de l'extension.
+
+Contact : linguachechen@gmail.com
