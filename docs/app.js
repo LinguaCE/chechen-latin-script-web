@@ -19,7 +19,7 @@
   // Page d'accord : deux phrases propres au site ; les autres viennent de l'extension (I.SRV).
   // ce : PROVISOIRE (anglais) en attendant la formulation tchétchène. Autres langues hors français : non relues. {lien} : nom du lien.
   var ACCORD_ENVOI = {
-    ce: 'Hoqu aġoŋ ṫe aẋ yazdeŋ ya çuqussu yoza.',
+    ce: 'Hoqu aġoŋ ṫe aẋ yazdeş ya çuqussu yoza.',
     en: 'The text you type or paste on this page.',
     fr: 'Le texte que vous écrivez ou collez sur cette page.',
     ru: 'Текст, который вы вводите или вставляете на этой странице.',
