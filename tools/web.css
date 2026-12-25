@@ -498,6 +498,12 @@ body.web #btnClear:not(.undo):hover, body.web #btnClear:not(.undo):focus-visible
   body.web .web-foot #btnReportProblem { margin: 0; padding: 0 9px; min-height: 52px; }
 }
 
+/* Pages de LinguaCE : une ligne d'icônes sous le pied de page */
+.web-social { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 8px 8px 0; }
+.web-social .social-link { width: 40px; height: 40px; }
+.web-social .social-ico { width: 20px; height: 20px; }
+@media (max-width: 520px) { .web-social { gap: 2px; margin-top: 2px; } .web-social .social-link { width: 52px; height: 52px; } .web-social .social-ico { width: 24px; height: 24px; } }
+
 /* ---- Conversion par le serveur : message sous la saisie, et accord ---- */
 .srv-msg { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; margin-top: 12px;
   padding: 10px 14px; border: 1px solid rgba(237,61,102,.45); border-radius: 12px; background: rgba(237,61,102,.07); font: 500 14px/1.4 'Hanken Grotesk', 'Noto Sans', sans-serif; color: var(--n-text); }

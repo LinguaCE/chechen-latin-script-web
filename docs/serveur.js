@@ -3,6 +3,9 @@
 (function () {
 'use strict';
 const CLS_SERVEUR_URL = 'https://jtjhylehrtwlknftbajw.supabase.co/functions/v1/cls';
+// Firefox joint à une demande ordinaire une « origine » propre à chaque installation. Avec « same-origin » (permis par l'accès aux sites), elle vaut
+// « null » : le serveur ne peut pas reconnaître une installation. Ailleurs, l'origine est la même pour tout le monde.
+const CLS_MODE = 'cors';
 const CLS_ACCORD_KEY = 'clsAccord';      // 1 = accord donné pour ce texte d'information ; 0 = refus
 const CLS_MORCEAU = 100000;              // caractères par demande : le plus que le serveur accepte
 const CLS_DELAI = 20000;                 // ms avant d'abandonner une demande
@@ -45,7 +48,7 @@ async function clsDemander(textes, sens, essai) {
   let r;
   try {
     r = await fetch(CLS_SERVEUR_URL, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sens, textes }),
+      method: 'POST', mode: CLS_MODE, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sens, textes }),
       credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(CLS_DELAI)
     });
   } catch (e) { throw clsErreur(e && e.name === 'TimeoutError' ? 'service' : 'reseau'); }

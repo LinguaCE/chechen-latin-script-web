@@ -46,7 +46,9 @@ const serveurJs = read(path.join(EXT, 'serveur.js')).replace(/\r\n/g, '\n');
 const echanges = take(/(const CLS_SERVEUR_URL = [\s\S]*?)\nfunction clsOuvrirAccord\(/, serveurJs, 'échanges avec le serveur')[1];
 const DEMANDE_ACCORD = "  const accord = await chrome.storage.local.get(CLS_ACCORD_KEY);\n  if (accord[CLS_ACCORD_KEY] !== 1) throw";
 if (echanges.split(DEMANDE_ACCORD).length !== 2) throw new Error("Introuvable dans l'extension : vérification de l'accord");
-const serveurWeb = echanges.replace(DEMANDE_ACCORD, '  if (!accord()) throw');
+const MODE = /const CLS_MODE = chrome\.[^\n]*\n/; // dépend du navigateur dans l'extension ; toujours « cors » sur une page web
+if (!MODE.test(echanges)) throw new Error("Introuvable dans l'extension : CLS_MODE");
+const serveurWeb = echanges.replace(DEMANDE_ACCORD, '  if (!accord()) throw').replace(MODE, "const CLS_MODE = 'cors';\n");
 if (/chrome\./.test(serveurWeb)) throw new Error('serveur.js : une fonction réservée aux extensions est restée');
 write(path.join(DOCS, 'serveur.js'),
 `/* Généré par tools/build.cjs à partir de serveur.js de l'extension. C'est le SEUL endroit du site qui envoie du texte, et rien ne part sans

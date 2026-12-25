@@ -900,6 +900,7 @@
   // La logique (adresses des services, lien « avec le texte ») est dans share.js, COMMUN avec l'extension (copié depuis son
   // dossier à la génération) ; les libellés (share, shareLink, shareProject, shareMore) viennent des textes de l'extension.
   var SHARE = window.CLS_SHARE;
+  SHARE.social().forEach(function (a) { document.getElementById('socialRow').appendChild(a); });
   var shareOpen = null;        // { menu, button, kind }
 
   function shareStr() {

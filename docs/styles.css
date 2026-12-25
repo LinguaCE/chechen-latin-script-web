@@ -387,6 +387,15 @@
     .about-meta a { color: var(--link); text-decoration: none; }
     .about-meta a:hover { text-decoration: underline; }
     .about-meta a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 3px; }
+    /* Pages de LinguaCE : une ligne d'icônes */
+    .about-meta > .social-line { align-items: center; }
+    .about-meta .social-row { display: flex; flex-wrap: wrap; gap: 4px; margin-inline-start: -6px; }
+    [dir="rtl"] .about-meta .social-row { margin-inline: 0 -6px; }
+    .social-link { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 9px; color: var(--link); transition: background .15s; }
+    .social-link:hover { background: var(--chip-bg); }
+    .social-link.social-noir, .about-meta a.social-noir { color: var(--n-text); }
+    .social-link:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+    .social-ico { width: 17px; height: 17px; display: block; }
     .report-link {
       margin-top: 12px; border: 1px solid var(--n-line); background: var(--n-page); border-radius: 10px; padding: 7px 12px;
       cursor: pointer; font: 600 13px 'Hanken Grotesk', sans-serif; color: var(--link);
@@ -1190,6 +1199,12 @@ body.web #btnClear:not(.undo):hover, body.web #btnClear:not(.undo):focus-visible
   body.web .web-foot a, body.web .web-foot .web-link { display: inline-flex; align-items: center; min-height: 52px; padding: 0 4px; }
   body.web .web-foot #btnReportProblem { margin: 0; padding: 0 9px; min-height: 52px; }
 }
+
+/* Pages de LinguaCE : une ligne d'icônes sous le pied de page */
+.web-social { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 8px 8px 0; }
+.web-social .social-link { width: 40px; height: 40px; }
+.web-social .social-ico { width: 20px; height: 20px; }
+@media (max-width: 520px) { .web-social { gap: 2px; margin-top: 2px; } .web-social .social-link { width: 52px; height: 52px; } .web-social .social-ico { width: 24px; height: 24px; } }
 
 /* ---- Conversion par le serveur : message sous la saisie, et accord ---- */
 .srv-msg { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; margin-top: 12px;
