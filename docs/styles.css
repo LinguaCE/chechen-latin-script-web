@@ -34,7 +34,7 @@
       --n-scroll: #CDC5B2; --n-scroll2: #D9D2C2; --n-scroll3: #C2B9A5; --n-track: #D9D4C8;
       --n-expand-bg: #F6F3EA; --n-expand-border: #E8E2D2;
       --n-glass: rgba(255,255,255,.88); --n-glass-border: rgba(0,0,0,.10);
-      --logo-g: #2A7A35; --logo-t: #1F5F7A; --logo-disc: #F8FAF0; --logo-r1: #2A7A35; --logo-r2: #8B5C4E; --logo-r3: #EC3E66;
+      --logo-g: #2A7A35; --logo-t: #1F5F7A; --logo-disc: #F8FAF0; --logo-r1: #2A7A35; --logo-r2: #7E5335; --logo-r3: #D22B35;
       color-scheme: light;
     }
     /* ---- Mode sombre (2.6) : second jeu de valeurs pour les mêmes rôles ----
@@ -51,7 +51,7 @@
       --n-scroll: #4A5240; --n-scroll2: #3F4636; --n-scroll3: #5A634C; --n-track: #444B39;
       --n-expand-bg: #252A1E; --n-expand-border: #343B2A;
       --n-glass: rgba(38,43,31,.88); --n-glass-border: rgba(255,255,255,.12);
-      --logo-g: #62CC5C; --logo-t: #62B7C4; --logo-disc: transparent; --logo-r1: #62CC5C; --logo-r2: #B19C75; --logo-r3: #FF6B8E;
+      --logo-g: #62CC5C; --logo-t: #62B7C4; --logo-disc: transparent; --logo-r1: #62CC5C; --logo-r2: #B19C64; --logo-r3: #FF6B6B;
       color-scheme: dark;
     }
     @media (prefers-color-scheme: dark) {
@@ -67,7 +67,7 @@
       --n-scroll: #4A5240; --n-scroll2: #3F4636; --n-scroll3: #5A634C; --n-track: #444B39;
       --n-expand-bg: #252A1E; --n-expand-border: #343B2A;
       --n-glass: rgba(38,43,31,.88); --n-glass-border: rgba(255,255,255,.12);
-      --logo-g: #62CC5C; --logo-t: #62B7C4; --logo-disc: transparent; --logo-r1: #62CC5C; --logo-r2: #B19C75; --logo-r3: #FF6B8E;
+      --logo-g: #62CC5C; --logo-t: #62B7C4; --logo-disc: transparent; --logo-r1: #62CC5C; --logo-r2: #B19C64; --logo-r3: #FF6B6B;
       color-scheme: dark;
       }
     }
