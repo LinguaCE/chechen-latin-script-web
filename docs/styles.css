@@ -1,38 +1,39 @@
 /* Généré par tools/build.cjs : style de la popup de l'extension + tools/web.css */
 
-    /* ---- Couleurs : palette du « livre de couleurs » + RÔLES (mêmes noms que le site web) ----
-         Sulphur Yellow C4 M4 Y28 K0 = #F5F5B8 · Eugenia Red C7 M76 Y60 K0 = #ED3D66 · Olive Green C56 M40 Y85 K22 = #58771E ·
-         Cossack Green C76 M32 Y91 K18 = #328E13 (conversion CMYK -> RVB sans profil d'impression).
-         Le reste de la feuille n'utilise que ces rôles : un futur mode sombre = un second jeu de valeurs ici. */
+    /* ---- Couleurs : charte LinguaCE (linguace.org, décembre 2026) + RÔLES (mêmes noms que le site web) ----
+         vert #2A7A35 (appuyé #21612A) · rouge #D22B35 · fond crème #F8FAF0 · vert pâle #E3ECDB · encre #16261B ;
+         propres à CLS : jaune #F5F5B8 (états choisis) et olive #58771E. Les noms --cossack-*, --eugenia-* sont gardés de l'ancienne palette.
+         Le reste de la feuille n'utilise que ces rôles : le mode sombre est un second jeu de valeurs. */
     :root {
       --sulphur-yellow: #F5F5B8;
-      --eugenia-red: #ED3D66;
+      --eugenia-red: #D22B35;
       --olive-green: #58771E;
-      --cossack-green: #328E13;
-      --cossack-rgb: 50, 142, 19;
-      --banner-bg: #E3EBD3;        /* bandeau : vert clair de l'extension (choix de l'utilisateur) ; calé sur la couleur de la tuile du logo (227,235,211) pour qu'aucun carré ne se voie */
+      --cossack-green: #2A7A35;
+      --cossack-rgb: 42, 122, 53;
+      --banner-bg: #E3ECDB;        /* bandeau : vert clair de l'extension (choix de l'utilisateur) ; calé sur la couleur de la tuile du logo (227,236,219) pour qu'aucun carré ne se voie */
       --brand: var(--cossack-green);   /* couleur principale : contours de focus, pistes, icônes */
-      --brand-light: #2B8511;       /* début du dégradé des boutons (blanc dessus : contraste >= 4,5) */
-      --brand-dark: #2A7A10;
-      --brand-deep: #226A0D;
-      --link: #28720F;              /* vert un peu plus foncé pour le PETIT texte (contraste >= 4,5) */
+      --brand-light: #2A7A35;       /* début du dégradé des boutons (blanc dessus : contraste >= 4,5) */
+      --brand-dark: #21612A;
+      --brand-deep: #1B4F22;
+      --link: #21612A;              /* vert un peu plus foncé pour le PETIT texte (contraste >= 4,5) */
       --accent: var(--olive-green);
       --accent-strong: #4A6618;
       --accent-deep: #3F5715;
-      --accent-tint: #EDF2DA;
-      --accent-border: #CBD9A0;
+      --accent-tint: #EAF1E3;
+      --accent-border: #C3D6BB;
       --pill-soft: rgba(255,255,255,.75);   /* fond des boutons « Copier » en forme de pastille (champ latin, résultat cyrillique) */
       --chip-bg: var(--sulphur-yellow);   /* états « sélectionné / actif » */
       --soft-icon: #7F8F5A;
       --key-sp-bg: #F2F7DF;
       --key-sp-border: #D6E2B0;
       --flag-red: var(--eugenia-red);
+      --red-text: #D22B35; --red-tint: rgba(210,43,53,.04);   /* texte rouge et son fond au survol (contraste >= 4,5) */
       /* neutres (mode clair) */
-      --n-page: #F4F1E9; --n-surface: #FFFFFF; --n-surface2: #FAF8F2;
-      --n-line: #EFEADF; --n-line2: #E2DCCE;
-      --n-text: #211F1B; --n-text-strong: #1A1A14; --n-text2: #5C574B; --n-text3: #9A947F; --n-placeholder: #B3AD9E;
-      --n-scroll: #CDC5B2; --n-scroll2: #D9D2C2; --n-scroll3: #C2B9A5; --n-track: #D9D4C8;
-      --n-expand-bg: #F6F3EA; --n-expand-border: #E8E2D2;
+      --n-page: #F8FAF0; --n-surface: #FFFFFF; --n-surface2: #FBFCF6;
+      --n-line: #E4EAD9; --n-line2: #D5DEC9;
+      --n-text: #16261B; --n-text-strong: #16261B; --n-text2: #3E5245; --n-text3: #5F7266; --n-placeholder: #8E9C90;
+      --n-scroll: #C3CDB8; --n-scroll2: #D1DAC7; --n-scroll3: #B5C1A9; --n-track: #CFD8C6;
+      --n-expand-bg: #EEF3E6; --n-expand-border: #DCE5D0;
       --n-glass: rgba(255,255,255,.88); --n-glass-border: rgba(0,0,0,.10);
       --logo-g: #2A7A35; --logo-t: #1F5F7A; --logo-disc: #F8FAF0; --logo-r1: #2A7A35; --logo-r2: #7E5335; --logo-r3: #D22B35;
       color-scheme: light;
@@ -41,8 +42,9 @@
        data-theme="dark" force le sombre, data-theme="light" force le clair, sans attribut : suit le réglage du système. */
     :root[data-theme="dark"] {
       --pill-soft: rgba(255,255,255,.06);
+      --red-text: #FF8B8B; --red-tint: rgba(255,139,139,.14);
       --banner-bg: #2A3322;
-      --brand: #4FA82E; --link: #8FD16F; --brand-deep: #B5E39A;
+      --brand: #4BA85A; --link: #86D092; --brand-deep: #B0E3B8;
       --accent: #B9D67C; --accent-strong: #CFE6A3; --accent-deep: #DCEBB8; --accent-tint: #2F3A24; --accent-border: #4D5E36;
       --chip-bg: #4B4C1F; --soft-icon: #9DB071; --key-sp-bg: #2B3622; --key-sp-border: #465B33;
       --n-page: #14170F; --n-surface: #1F231A; --n-surface2: #191C14;
@@ -57,8 +59,9 @@
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
       --pill-soft: rgba(255,255,255,.06);
+      --red-text: #FF8B8B; --red-tint: rgba(255,139,139,.14);
       --banner-bg: #2A3322;
-      --brand: #4FA82E; --link: #8FD16F; --brand-deep: #B5E39A;
+      --brand: #4BA85A; --link: #86D092; --brand-deep: #B0E3B8;
       --accent: #B9D67C; --accent-strong: #CFE6A3; --accent-deep: #DCEBB8; --accent-tint: #2F3A24; --accent-border: #4D5E36;
       --chip-bg: #4B4C1F; --soft-icon: #9DB071; --key-sp-bg: #2B3622; --key-sp-border: #465B33;
       --n-page: #14170F; --n-surface: #1F231A; --n-surface2: #191C14;
@@ -145,7 +148,7 @@
     .site-row.touched:not(.excluded) .site-act { animation: site-ring .6s ease-out; }
     .site-row.touched.excluded .site-act { animation: site-ring-on .6s ease-out; }
     @keyframes site-icon { from { opacity: 0; transform: rotate(-180deg) scale(.3); } to { opacity: 1; transform: none; } }
-    @keyframes site-ring { from { box-shadow: 0 0 0 0 rgba(237,61,102,.5); } to { box-shadow: 0 0 0 9px rgba(237,61,102,0); } }
+    @keyframes site-ring { from { box-shadow: 0 0 0 0 rgba(210,43,53,.5); } to { box-shadow: 0 0 0 9px rgba(210,43,53,0); } }
     @keyframes site-ring-on { from { box-shadow: 0 0 0 0 rgba(var(--cossack-rgb),.55); } to { box-shadow: 0 0 0 9px rgba(var(--cossack-rgb),0); } }
     @media (prefers-reduced-motion: reduce) {
       .site-act, button.site-row:hover .site-act, button.site-row:active .site-act { transition: none; transform: none; }
@@ -440,7 +443,7 @@
     .flag-es { background: linear-gradient(180deg,#AA151B 25%,#F1BF00 25% 75%,#AA151B 75%); }
     .flag-tr { background-color: #E30A17; background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAyMCI+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjRTMwQTE3Ii8+PGNpcmNsZSBjeD0iMTAuNiIgY3k9IjEwIiByPSI1IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMCIgcj0iNCIgZmlsbD0iI0UzMEExNyIvPjxwb2x5Z29uIHBvaW50cz0iMTcuNjAsMTAuMDAgMTUuNzksMTAuNjUgMTUuNzMsMTIuNTcgMTQuNTYsMTEuMDUgMTIuNzIsMTEuNTkgMTMuODAsMTAuMDAgMTIuNzIsOC40MSAxNC41Niw4Ljk1IDE1LjczLDcuNDMgMTUuNzksOS4zNSIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg=="); background-size: cover; background-position: center; }
     /* Arabe : pas de drapeau unique (langue de plus de vingt pays) -> pastille neutre */
-    .flag-ar { display: inline-flex; align-items: center; justify-content: center; background: #EFEADF; box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); color: #4A463C; font: 700 11px/1 'Segoe UI', 'Noto Sans Arabic', Tahoma, sans-serif; }
+    .flag-ar { display: inline-flex; align-items: center; justify-content: center; background: #E4EAD9; box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); color: #4A463C; font: 700 11px/1 'Segoe UI', 'Noto Sans Arabic', Tahoma, sans-serif; }
     .flag-ar::before { content: 'ع'; }
 
     /* ---- Sélecteur de langue (dans la bannière) ---- */
@@ -702,30 +705,24 @@
   
 /* ---- Surcharges propres à la version web (ajoutées APRÈS la feuille de style de la popup de l'extension) ---- */
 
-/* ---- Couleurs : palette du « livre de couleurs » + RÔLES ----
-   Les couleurs de la palette (CMYK du livre converties en RVB, sans profil d'impression) :
-     Sulphur Yellow  C4 M4 Y28 K0     -> #F5F5B8
-     Eugenia Red     C7 M76 Y60 K0    -> #ED3D66
-     Olive Green     C56 M40 Y85 K22  -> #58771E
-     Cossack Green   C76 M32 Y91 K18  -> #328E13
-   Le reste de la feuille n'utilise que des RÔLES (var(--...)) : un futur mode sombre ne sera qu'un second jeu de valeurs
-   pour ces rôles (voir le bloc :root[data-theme="dark"] à ajouter), sans toucher aux composants. */
+/* ---- Couleurs : charte LinguaCE (linguace.org, décembre 2026) + RÔLES, comme popup.htm ----
+   Les noms --cossack-*, --eugenia-*, --sulphur-* et --olive-* sont gardés de l'ancienne palette. */
 :root {
   --sulphur-yellow: #F5F5B8;
-  --eugenia-red: #ED3D66;
+  --eugenia-red: #D22B35;
   --olive-green: #58771E;
-  --cossack-green: #328E13;
+  --cossack-green: #2A7A35;
   --deep-indigo: #07157E;     /* Deep Indigo C95 M85 Y10 K45 (CMYK -> RVB sans profil d'impression) : titre du bandeau */
-  --cossack-rgb: 50, 142, 19;
+  --cossack-rgb: 42, 122, 53;
   --olive-rgb: 88, 119, 30;
-  --eugenia-rgb: 237, 61, 102;
+  --eugenia-rgb: 210, 43, 53;
 
   /* surfaces et textes (mode clair) */
-  --page-bg: #F1EDE0;
+  --page-bg: #F8FAF0;
   --surface: #FFFFFF;
   --surface-field: #FFFEF2;
   --banner-bg: var(--sulphur-yellow);
-  --text: #1A1A14;
+  --text: #16261B;
   --text-field: #1B1A16;
   --text-soft: #66664A;
   --banner-title: var(--text);   /* « CHECHEN » et « Latin Script » en noir sur le jaune (choix de l'utilisateur, comme l'extension) */
@@ -735,16 +732,16 @@
 
   /* couleur principale (boutons, focus, liens) */
   --brand: var(--cossack-green);
-  --brand-light: #2B8511;
-  --brand-dark: #2A7A10;
-  --link: #28720F; /* vert un peu plus foncé pour le PETIT texte des liens (contraste >= 4,5 sur le crème) */
+  --brand-light: #2A7A35;
+  --brand-dark: #21612A;
+  --link: #21612A; /* vert un peu plus foncé pour le PETIT texte des liens (contraste >= 4,5 sur le crème) */
 
   /* accent olive (texte du résultat, étiquettes, touches spéciales) */
   --accent: var(--olive-green);
   --accent-strong: #4A6618;
   --accent-deep: #3F5715;
-  --accent-tint: #EDF2DA;
-  --accent-border: #CBD9A0;
+  --accent-tint: #EAF1E3;
+  --accent-border: #C3D6BB;
   --result-bg-top: #F7F9E6;
   --result-bg-bottom: #EDF2D3;
 
@@ -1163,33 +1160,33 @@ body.web #btnClear.undo .btn-ico { display: none; }
 body.web #btnClear.undo .btn-ico.ico-undo { display: block; }
 body.web #btnClear.undo span { display: none; }   /* grand écran : pas le mot « Effacer » à côté de la flèche */
 body.web #btnClear.undo { min-width: 40px; padding: 0 10px; }
-body.web .more-flag { color: var(--eugenia-red); }
+body.web .more-flag { color: var(--red-text); }
 @media (hover: hover) {
-  body.web #btnClear:not(.undo):hover { color: var(--eugenia-red); border-color: var(--eugenia-red); background: rgba(var(--eugenia-rgb), .12); }
+  body.web #btnClear:not(.undo):hover { color: var(--red-text); border-color: var(--eugenia-red); background: var(--red-tint); }
 }
-body.web #btnClear:not(.undo):focus-visible { color: var(--eugenia-red); border-color: var(--eugenia-red); }
+body.web #btnClear:not(.undo):focus-visible { color: var(--red-text); border-color: var(--eugenia-red); }
 /* « Signaler un problème » : rouge ; fond rouge clair seulement au survol */
-body.web .web-foot #btnReportProblem { color: #C4214A; border-radius: 10px; padding-inline: 6px; margin-inline: -6px; }
-body.web .web-foot #btnReportProblem::before { content: '⚑'; margin-inline-end: 5px; color: var(--eugenia-red); }
-body.web .web-foot #btnReportProblem:hover, body.web .web-foot #btnReportProblem:focus-visible { background: rgba(var(--eugenia-rgb), .1); text-decoration: none; }
-:root[data-theme="dark"] body.web .web-foot #btnReportProblem { color: #FF86A0; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.web .web-foot #btnReportProblem { color: #FF86A0; } }
+body.web .web-foot #btnReportProblem { color: var(--red-text); border-radius: 10px; padding-inline: 6px; margin-inline: -6px; }
+body.web .web-foot #btnReportProblem::before { content: '⚑'; margin-inline-end: 5px; color: var(--red-text); }
+body.web .web-foot #btnReportProblem:hover, body.web .web-foot #btnReportProblem:focus-visible { background: var(--red-tint); text-decoration: none; }
+:root[data-theme="dark"] body.web .web-foot #btnReportProblem { color: #FF8B8B; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.web .web-foot #btnReportProblem { color: #FF8B8B; } }
 /* Copie refusée : croix rouge */
-body.web .failed { color: var(--eugenia-red) !important; border-color: var(--eugenia-red); }
+body.web .failed { color: var(--red-text) !important; border-color: var(--eugenia-red); }
 body.web .failed .cp-ico .cp-a { opacity: 0 !important; }
 body.web .failed .cp-ico .cp-b { opacity: 1 !important; filter: none !important; scale: 1 !important; }
 body.web .failed .cp-ico svg.cp-b path { d: path('M6 6l12 12M18 6L6 18'); }
 body.web .out-panel #btnCopy.failed, body.web .share-chip.failed { background: var(--eugenia-red); color: #fff !important; }
 /* « Signaler » du menu à trois points : rouge, fond au survol */
-body.web #btnReport { color: #C4214A; }
-body.web #btnReport:hover, body.web #btnReport:focus-visible { color: #C4214A; background: rgba(237,61,102,.1); }
-:root[data-theme="dark"] body.web #btnReport, :root[data-theme="dark"] body.web #btnReport:hover { color: #FF86A0; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.web #btnReport, :root:not([data-theme="light"]) body.web #btnReport:hover { color: #FF86A0; } }
+body.web #btnReport { color: var(--red-text); }
+body.web #btnReport:hover, body.web #btnReport:focus-visible { color: var(--red-text); background: var(--red-tint); }
+:root[data-theme="dark"] body.web #btnReport, :root[data-theme="dark"] body.web #btnReport:hover { color: #FF8B8B; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.web #btnReport, :root:not([data-theme="light"]) body.web #btnReport:hover { color: #FF8B8B; } }
 /* Corbeille : icône et mot rouges ; le fond reste réservé au survol */
-body.web #btnClear:not(.undo) { color: #C4214A; border-color: rgba(237,61,102,.45); }
-body.web #btnClear:not(.undo):hover, body.web #btnClear:not(.undo):focus-visible { border-color: #ED3D66; }
-:root[data-theme="dark"] body.web #btnClear:not(.undo) { color: #FF86A0; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.web #btnClear:not(.undo) { color: #FF86A0; } }
+body.web #btnClear:not(.undo) { color: var(--red-text); border-color: rgba(210,43,53,.45); }
+body.web #btnClear:not(.undo):hover, body.web #btnClear:not(.undo):focus-visible { border-color: #D22B35; }
+:root[data-theme="dark"] body.web #btnClear:not(.undo) { color: #FF8B8B; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.web #btnClear:not(.undo) { color: #FF8B8B; } }
 /* Pied de page sur téléphone : lignes resserrées, sans points de séparation isolés */
 @media (max-width: 520px) {
   body.web .web-foot { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 14px; row-gap: 0; }
@@ -1208,11 +1205,11 @@ body.web #btnClear:not(.undo):hover, body.web #btnClear:not(.undo):focus-visible
 
 /* ---- Conversion par le serveur : message sous la saisie, et accord ---- */
 .srv-msg { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; margin-top: 12px;
-  padding: 10px 14px; border: 1px solid rgba(237,61,102,.45); border-radius: 12px; background: rgba(237,61,102,.07); font: 500 14px/1.4 'Hanken Grotesk', 'Noto Sans', sans-serif; color: var(--n-text); }
+  padding: 10px 14px; border: 1px solid rgba(210,43,53,.45); border-radius: 12px; background: rgba(210,43,53,.07); font: 500 14px/1.4 'Hanken Grotesk', 'Noto Sans', sans-serif; color: var(--n-text); }
 .srv-msg[hidden], #srvBtn[hidden] { display: none; }
 .srv-msg span { flex: 1 1 160px; }
 #srvBtn, .accord-actions button { font: 600 14px 'Hanken Grotesk', 'Noto Sans', sans-serif; cursor: pointer; border-radius: 11px; padding: 9px 18px; min-height: 44px; border: 1px solid var(--brand); background: var(--n-surface); color: var(--link); }
-.accord-actions .accord-oui { background: linear-gradient(180deg, #2B8511, #2A7A10); border-color: #226A0D; color: #fff; }
+.accord-actions .accord-oui { background: linear-gradient(180deg, #2A7A35, #21612A); border-color: #1B4F22; color: #fff; }
 #srvBtn:focus-visible, .accord-actions :focus-visible { outline: 3px solid rgba(var(--cossack-rgb), .55); outline-offset: 2px; }
 .accord { box-sizing: border-box; width: min(600px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; margin: auto; padding: 22px 24px; border: 1px solid var(--n-line2); border-radius: 18px;
   background: var(--n-surface); color: var(--n-text); font: 500 15px/1.5 'Hanken Grotesk', 'Noto Sans', sans-serif; }

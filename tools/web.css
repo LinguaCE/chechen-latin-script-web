@@ -1,29 +1,23 @@
 /* ---- Surcharges propres à la version web (ajoutées APRÈS la feuille de style de la popup de l'extension) ---- */
 
-/* ---- Couleurs : palette du « livre de couleurs » + RÔLES ----
-   Les couleurs de la palette (CMYK du livre converties en RVB, sans profil d'impression) :
-     Sulphur Yellow  C4 M4 Y28 K0     -> #F5F5B8
-     Eugenia Red     C7 M76 Y60 K0    -> #ED3D66
-     Olive Green     C56 M40 Y85 K22  -> #58771E
-     Cossack Green   C76 M32 Y91 K18  -> #328E13
-   Le reste de la feuille n'utilise que des RÔLES (var(--...)) : un futur mode sombre ne sera qu'un second jeu de valeurs
-   pour ces rôles (voir le bloc :root[data-theme="dark"] à ajouter), sans toucher aux composants. */
+/* ---- Couleurs : charte LinguaCE (linguace.org, décembre 2026) + RÔLES, comme popup.htm ----
+   Les noms --cossack-*, --eugenia-*, --sulphur-* et --olive-* sont gardés de l'ancienne palette. */
 :root {
   --sulphur-yellow: #F5F5B8;
-  --eugenia-red: #ED3D66;
+  --eugenia-red: #D22B35;
   --olive-green: #58771E;
-  --cossack-green: #328E13;
+  --cossack-green: #2A7A35;
   --deep-indigo: #07157E;     /* Deep Indigo C95 M85 Y10 K45 (CMYK -> RVB sans profil d'impression) : titre du bandeau */
-  --cossack-rgb: 50, 142, 19;
+  --cossack-rgb: 42, 122, 53;
   --olive-rgb: 88, 119, 30;
-  --eugenia-rgb: 237, 61, 102;
+  --eugenia-rgb: 210, 43, 53;
 
   /* surfaces et textes (mode clair) */
-  --page-bg: #F1EDE0;
+  --page-bg: #F8FAF0;
   --surface: #FFFFFF;
   --surface-field: #FFFEF2;
   --banner-bg: var(--sulphur-yellow);
-  --text: #1A1A14;
+  --text: #16261B;
   --text-field: #1B1A16;
   --text-soft: #66664A;
   --banner-title: var(--text);   /* « CHECHEN » et « Latin Script » en noir sur le jaune (choix de l'utilisateur, comme l'extension) */
@@ -33,16 +27,16 @@
 
   /* couleur principale (boutons, focus, liens) */
   --brand: var(--cossack-green);
-  --brand-light: #2B8511;
-  --brand-dark: #2A7A10;
-  --link: #28720F; /* vert un peu plus foncé pour le PETIT texte des liens (contraste >= 4,5 sur le crème) */
+  --brand-light: #2A7A35;
+  --brand-dark: #21612A;
+  --link: #21612A; /* vert un peu plus foncé pour le PETIT texte des liens (contraste >= 4,5 sur le crème) */
 
   /* accent olive (texte du résultat, étiquettes, touches spéciales) */
   --accent: var(--olive-green);
   --accent-strong: #4A6618;
   --accent-deep: #3F5715;
-  --accent-tint: #EDF2DA;
-  --accent-border: #CBD9A0;
+  --accent-tint: #EAF1E3;
+  --accent-border: #C3D6BB;
   --result-bg-top: #F7F9E6;
   --result-bg-bottom: #EDF2D3;
 
@@ -461,33 +455,33 @@ body.web #btnClear.undo .btn-ico { display: none; }
 body.web #btnClear.undo .btn-ico.ico-undo { display: block; }
 body.web #btnClear.undo span { display: none; }   /* grand écran : pas le mot « Effacer » à côté de la flèche */
 body.web #btnClear.undo { min-width: 40px; padding: 0 10px; }
-body.web .more-flag { color: var(--eugenia-red); }
+body.web .more-flag { color: var(--red-text); }
 @media (hover: hover) {
-  body.web #btnClear:not(.undo):hover { color: var(--eugenia-red); border-color: var(--eugenia-red); background: rgba(var(--eugenia-rgb), .12); }
+  body.web #btnClear:not(.undo):hover { color: var(--red-text); border-color: var(--eugenia-red); background: var(--red-tint); }
 }
-body.web #btnClear:not(.undo):focus-visible { color: var(--eugenia-red); border-color: var(--eugenia-red); }
+body.web #btnClear:not(.undo):focus-visible { color: var(--red-text); border-color: var(--eugenia-red); }
 /* « Signaler un problème » : rouge ; fond rouge clair seulement au survol */
-body.web .web-foot #btnReportProblem { color: #C4214A; border-radius: 10px; padding-inline: 6px; margin-inline: -6px; }
-body.web .web-foot #btnReportProblem::before { content: '⚑'; margin-inline-end: 5px; color: var(--eugenia-red); }
-body.web .web-foot #btnReportProblem:hover, body.web .web-foot #btnReportProblem:focus-visible { background: rgba(var(--eugenia-rgb), .1); text-decoration: none; }
-:root[data-theme="dark"] body.web .web-foot #btnReportProblem { color: #FF86A0; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.web .web-foot #btnReportProblem { color: #FF86A0; } }
+body.web .web-foot #btnReportProblem { color: var(--red-text); border-radius: 10px; padding-inline: 6px; margin-inline: -6px; }
+body.web .web-foot #btnReportProblem::before { content: '⚑'; margin-inline-end: 5px; color: var(--red-text); }
+body.web .web-foot #btnReportProblem:hover, body.web .web-foot #btnReportProblem:focus-visible { background: var(--red-tint); text-decoration: none; }
+:root[data-theme="dark"] body.web .web-foot #btnReportProblem { color: #FF8B8B; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.web .web-foot #btnReportProblem { color: #FF8B8B; } }
 /* Copie refusée : croix rouge */
-body.web .failed { color: var(--eugenia-red) !important; border-color: var(--eugenia-red); }
+body.web .failed { color: var(--red-text) !important; border-color: var(--eugenia-red); }
 body.web .failed .cp-ico .cp-a { opacity: 0 !important; }
 body.web .failed .cp-ico .cp-b { opacity: 1 !important; filter: none !important; scale: 1 !important; }
 body.web .failed .cp-ico svg.cp-b path { d: path('M6 6l12 12M18 6L6 18'); }
 body.web .out-panel #btnCopy.failed, body.web .share-chip.failed { background: var(--eugenia-red); color: #fff !important; }
 /* « Signaler » du menu à trois points : rouge, fond au survol */
-body.web #btnReport { color: #C4214A; }
-body.web #btnReport:hover, body.web #btnReport:focus-visible { color: #C4214A; background: rgba(237,61,102,.1); }
-:root[data-theme="dark"] body.web #btnReport, :root[data-theme="dark"] body.web #btnReport:hover { color: #FF86A0; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.web #btnReport, :root:not([data-theme="light"]) body.web #btnReport:hover { color: #FF86A0; } }
+body.web #btnReport { color: var(--red-text); }
+body.web #btnReport:hover, body.web #btnReport:focus-visible { color: var(--red-text); background: var(--red-tint); }
+:root[data-theme="dark"] body.web #btnReport, :root[data-theme="dark"] body.web #btnReport:hover { color: #FF8B8B; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.web #btnReport, :root:not([data-theme="light"]) body.web #btnReport:hover { color: #FF8B8B; } }
 /* Corbeille : icône et mot rouges ; le fond reste réservé au survol */
-body.web #btnClear:not(.undo) { color: #C4214A; border-color: rgba(237,61,102,.45); }
-body.web #btnClear:not(.undo):hover, body.web #btnClear:not(.undo):focus-visible { border-color: #ED3D66; }
-:root[data-theme="dark"] body.web #btnClear:not(.undo) { color: #FF86A0; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.web #btnClear:not(.undo) { color: #FF86A0; } }
+body.web #btnClear:not(.undo) { color: var(--red-text); border-color: rgba(210,43,53,.45); }
+body.web #btnClear:not(.undo):hover, body.web #btnClear:not(.undo):focus-visible { border-color: #D22B35; }
+:root[data-theme="dark"] body.web #btnClear:not(.undo) { color: #FF8B8B; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.web #btnClear:not(.undo) { color: #FF8B8B; } }
 /* Pied de page sur téléphone : lignes resserrées, sans points de séparation isolés */
 @media (max-width: 520px) {
   body.web .web-foot { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 14px; row-gap: 0; }
@@ -506,11 +500,11 @@ body.web #btnClear:not(.undo):hover, body.web #btnClear:not(.undo):focus-visible
 
 /* ---- Conversion par le serveur : message sous la saisie, et accord ---- */
 .srv-msg { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; margin-top: 12px;
-  padding: 10px 14px; border: 1px solid rgba(237,61,102,.45); border-radius: 12px; background: rgba(237,61,102,.07); font: 500 14px/1.4 'Hanken Grotesk', 'Noto Sans', sans-serif; color: var(--n-text); }
+  padding: 10px 14px; border: 1px solid rgba(210,43,53,.45); border-radius: 12px; background: rgba(210,43,53,.07); font: 500 14px/1.4 'Hanken Grotesk', 'Noto Sans', sans-serif; color: var(--n-text); }
 .srv-msg[hidden], #srvBtn[hidden] { display: none; }
 .srv-msg span { flex: 1 1 160px; }
 #srvBtn, .accord-actions button { font: 600 14px 'Hanken Grotesk', 'Noto Sans', sans-serif; cursor: pointer; border-radius: 11px; padding: 9px 18px; min-height: 44px; border: 1px solid var(--brand); background: var(--n-surface); color: var(--link); }
-.accord-actions .accord-oui { background: linear-gradient(180deg, #2B8511, #2A7A10); border-color: #226A0D; color: #fff; }
+.accord-actions .accord-oui { background: linear-gradient(180deg, #2A7A35, #21612A); border-color: #1B4F22; color: #fff; }
 #srvBtn:focus-visible, .accord-actions :focus-visible { outline: 3px solid rgba(var(--cossack-rgb), .55); outline-offset: 2px; }
 .accord { box-sizing: border-box; width: min(600px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; margin: auto; padding: 22px 24px; border: 1px solid var(--n-line2); border-radius: 18px;
   background: var(--n-surface); color: var(--n-text); font: 500 15px/1.5 'Hanken Grotesk', 'Noto Sans', sans-serif; }

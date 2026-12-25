@@ -8,7 +8,7 @@ const PORT_SITE = 8097, PORT_CHROME = 9344;
 let ok = 0, ko = 0;
 const L = (...a) => console.log(a.join(' '));
 const ck = (name, cond, extra) => { if (cond) { ok++; L('  OK   ' + name); } else { ko++; L('  ECHEC ' + name + (extra !== undefined ? ' | ' + extra : '')); } };
-const LIGHT_BG = 'rgb(241, 237, 224)';   // #F1EDE0
+const LIGHT_BG = 'rgb(248, 250, 240)';   // #F8FAF0
 const DARK_BG = 'rgb(20, 23, 15)';       // #14170F
 
 (async () => {
@@ -46,7 +46,7 @@ const DARK_BG = 'rgb(20, 23, 15)';       // #14170F
     let a = JSON.parse(await ev(s, st)); L('    ', JSON.stringify(a));
     ck('trois boutons visibles, « automatique » coché au départ', a.n === 3 && a.checked.join() === 'auto' && a.attr === null && a.i === '0', JSON.stringify(a));
     ck('système clair : fond crème', a.bg === LIGHT_BG, a.bg);
-    ck('barre du navigateur (theme-color) claire', a.meta === '#E3EBD3', a.meta);
+    ck('barre du navigateur (theme-color) claire', a.meta === '#E3ECDB', a.meta);
     await media(s, 'dark'); await sleep(400);
     a = JSON.parse(await ev(s, st));
     ck('automatique + système sombre : fond sombre', a.bg === DARK_BG, a.bg);

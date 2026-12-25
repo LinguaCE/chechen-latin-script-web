@@ -100,7 +100,7 @@
     else document.documentElement.setAttribute('data-theme', m);
     lsSet(THEME_CACHE_KEY, m);
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', effectiveDark() ? '#2A3322' : '#E3EBD3');
+    if (meta) meta.setAttribute('content', effectiveDark() ? '#2A3322' : '#E3ECDB');
     updateThemeUI();
   }
 
