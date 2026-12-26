@@ -1,5 +1,6 @@
 /* Généré par tools/build.cjs à partir de serveur.js de l'extension. C'est le SEUL endroit du site qui envoie du texte, et rien ne part sans
-   l'accord du visiteur. La demande ne contient que le texte et le sens de conversion : ni cookie, ni identifiant. */
+   l'accord du visiteur. La demande ne contient que le texte, le sens de conversion et, si le visiteur a accepté les suggestions, le mot en cours
+   et la langue choisie : ni cookie, ni identifiant. Une image n'est jamais envoyée : elle est lue dans le navigateur (ocr.js). */
 (function () {
 'use strict';
 const CLS_SERVEUR_URL = 'https://jtjhylehrtwlknftbajw.supabase.co/functions/v1/cls';
@@ -44,34 +45,48 @@ function clsDecouper(texte) {
 
 function clsErreur(code) { const e = new Error('conversion : ' + code); e.code = code; return e; }
 
-async function clsDemander(textes, sens, essai) {
+// Suggestions reçues : mal formées, elles sont ignorées, sans toucher à la conversion
+function clsMots(l) {
+  return Array.isArray(l) ? l.filter((x) => x && typeof x.m === 'string' && x.m && x.m.length <= 60).slice(0, 3).map((x) => ({ m: x.m, s: typeof x.s === 'string' ? x.s.slice(0, 60) : '', ru: x.ru ? 1 : 0 })) : null;
+}
+
+// Fin d'une expression : { m: expression entière, d: ce qui manque, n: signes déjà écrits }
+function clsSuite(s) {
+  const texte = (x) => typeof x === 'string' && x.length > 0 && x.length <= 200 && !/[\r\n]/.test(x);
+  return s && texte(s.m) && texte(s.d) && Number.isInteger(s.n) && s.n > 0 && s.n <= 200 ? { m: s.m, d: s.d, n: s.n } : null;
+}
+
+// mot : { debut, langue, fin } facultatif ; les suggestions reçues sont rendues dans mot.liste et mot.suite
+async function clsDemander(textes, sens, essai, mot) {
   let r;
   try {
     r = await fetch(CLS_SERVEUR_URL, {
-      method: 'POST', mode: CLS_MODE, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sens, textes }),
+      method: 'POST', mode: CLS_MODE, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(mot ? { sens, textes, debut: mot.debut, langue: mot.langue, fin: mot.fin } : { sens, textes }),
       credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(CLS_DELAI)
     });
   } catch (e) { throw clsErreur(e && e.name === 'TimeoutError' ? 'service' : 'reseau'); }
   if (r.status === 429) throw clsErreur('quota');
-  if (r.status >= 500 && !essai) { await new Promise((f) => setTimeout(f, 700)); return clsDemander(textes, sens, 1); }
+  if (r.status >= 500 && !essai) { await new Promise((f) => setTimeout(f, 700)); return clsDemander(textes, sens, 1, mot); }
   let d = null;
   try { d = r.ok ? await r.json() : null; } catch (e) { d = null; }
   if (!d || !Array.isArray(d.resultats) || d.resultats.length !== textes.length || !d.resultats.every((v, i) => clsBonne(v, sens) && (!textes[i].trim() || v.length > 0))) throw clsErreur('service');
+  if (mot) { mot.liste = clsMots(d.mots); mot.suite = clsSuite(d.suite); }
   return d.resultats;
 }
 
-async function clsConvertir(textes, sens) {
+async function clsConvertir(textes, sens, mot) {
   if (!accord()) throw clsErreur('accord');
+  if (!suggestions()) mot = undefined; // sans l'accord pour les suggestions, ni le mot en cours ni la langue ne partent
   const connus = new Map(), manquants = [];
   for (const t of new Set(textes)) {
     const c = clsCache.get(sens + t);
-    if (c !== undefined) connus.set(t, c); else manquants.push(t);
+    if (c !== undefined && !mot) connus.set(t, c); else manquants.push(t);
   }
   let groupe = [], taille = 0;
   const envoyer = async () => {
     if (!groupe.length) return;
     const g = groupe; groupe = []; taille = 0;
-    (await clsDemander(g, sens)).forEach((v, i) => { connus.set(g[i], v); clsMemoriser(sens + g[i], v); });
+    (await clsDemander(g, sens, 0, mot)).forEach((v, i) => { connus.set(g[i], v); clsMemoriser(sens + g[i], v); });
   };
   for (const t of manquants) {
     if (t.length > CLS_MORCEAU) {
@@ -87,14 +102,20 @@ async function clsConvertir(textes, sens) {
   return textes.map((t) => connus.get(t));
 }
 
-// Accord gardé dans ce navigateur. accord() : donné ou non ; accord(true / false) : le choix du visiteur
-let choix = null; // navigateur qui interdit d'enregistrer : le choix vaut pour cette visite
-function accord(oui) {
-  if (oui !== undefined) { choix = oui; try { localStorage.setItem(CLS_ACCORD_KEY, oui ? '1' : '0'); choix = null; } catch (e) { /* reste en mémoire */ } }
-  if (choix !== null) return choix;
-  try { return localStorage.getItem(CLS_ACCORD_KEY) === '1'; } catch (e) { return false; }
-}
+// Choix gardés dans ce navigateur (clsAccord, clsSuggestions, clsSuggestionsVu : des nombres). S'il interdit d'enregistrer, ils valent pour cette visite.
+const visite = {}, suivis = [];
+function lire(cle) { let v = null; try { v = localStorage.getItem(cle); } catch (e) { /* interdit */ } return cle in visite ? visite[cle] : v === null || v === '' || !Number.isFinite(+v) ? undefined : +v; }
+function prevenir(cles) { const c = {}; cles.forEach((k) => { c[k] = { newValue: lire(k) }; }); suivis.forEach((f) => f(c, 'local')); }
+function noter(o) { for (const k in o) { visite[k] = o[k]; try { localStorage.setItem(k, String(o[k])); delete visite[k]; } catch (e) { /* reste en mémoire */ } } setTimeout(prevenir, 0, Object.keys(o)); }
+window.addEventListener('storage', (e) => prevenir(e.key ? [e.key] : ['clsAccord', 'clsSuggestions'])); // changé dans un autre onglet du site
+// Même forme que le stockage d'une extension : suggestions.js est le même fichier des deux côtés
+window.CLS_MAGASIN = { storage: { local: { get(cles, suite) { const r = {}; cles.forEach((k) => { const v = lire(k); if (v !== undefined) r[k] = v; }); setTimeout(suite, 0, r); }, set: noter }, onChanged: { addListener(f) { suivis.push(f); } } } };
+// accord() : donné ou non ; accord(true / false) : le choix du visiteur. De même pour suggestions(), qui reste un choix séparé
+// L'accord donné avant la version 3.1 ne parlait pas du texte lu dans les images : il est redemandé à la première image (clsAccordImages)
+function accord(oui) { if (oui !== undefined) noter({ [CLS_ACCORD_KEY]: oui ? 1 : 0, clsAccordImages: oui ? 1 : 0 }); return lire(CLS_ACCORD_KEY) === 1; }
+function suggestions(oui) { if (oui !== undefined) noter({ clsSuggestions: oui ? 1 : 0 }); return lire('clsSuggestions') === 1; }
 // Une page web ne voit pas la différence entre « serveur en panne » et « pas de réseau » : c'est le navigateur qui dit s'il est hors ligne
-const convertir = (texte, sens) => clsConvertir([texte], sens).then((r) => r[0], (e) => { throw e.code === 'reseau' && navigator.onLine ? clsErreur('service') : e; });
-window.CLS_SERVEUR = { accord: accord, convertir: convertir };
+const convertir = (texte, sens, mot) => { if (sens === 'image' && lire('clsAccordImages') !== 1) return Promise.reject(clsErreur('accord')); const m = mot && { debut: mot.debut, langue: mot.langue, fin: mot.fin };
+  return clsConvertir([texte], sens, m).then((r) => { if (m && (m.liste || m.suite !== undefined)) setTimeout(mot.recu, 0, m.liste || undefined, m.suite); return r[0]; }, (e) => { throw e.code === 'reseau' && navigator.onLine ? clsErreur('service') : e; }); };
+window.CLS_SERVEUR = { accord: accord, suggestions: suggestions, convertir: convertir };
 })();

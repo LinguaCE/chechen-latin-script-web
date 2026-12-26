@@ -1,6 +1,22 @@
-Chechen Latin Script (website) - Third-party notices
+Chechen Latin Script - Third-party notices
 
-The website bundles the following third-party fonts (folder fonts/, declared in fonts.css). They are
+Image reading (folder ocr/). Images are read on the device; nothing is downloaded at run time.
+ a. Tesseract.js 7.0.0 and tesseract.js-core 7.0.0 (ocr/tesseract.min.js, ocr/worker.min.js,
+    ocr/tesseract-core-simd-lstm.wasm.js), Apache License 2.0 (ocr/LICENSE-Apache-2.0.txt),
+    https://github.com/naptha/tesseract.js . One change by us: the default internet addresses
+    of the two JavaScript files were removed, so that only the files shipped here can be used.
+ b. Russian model ocr/rus.traineddata (tessdata_fast), Apache License 2.0,
+    https://github.com/tesseract-ocr/tessdata_fast
+
+The word suggestions come from the LinguaCE server. Part of the word forms and frequencies comes from the Chechen Wikipedia corpus of the
+Leipzig Corpora Collection (https://wortschatz.uni-leipzig.de), CC BY. Goldhahn, Eckart and Quasthoff (2012), Building Large Monolingual
+Dictionaries at the Leipzig Corpora Collection.
+
+The LinguaCE server corrects the text read in an image with the help of two word lists, which are not part of the website:
+words of the Chechen Wikipedia (https://ce.wikipedia.org), by its contributors, CC BY-SA 4.0, and the Russian spellchecking
+dictionary by Alexander Lebedev, BSD 2-Clause License.
+
+The website's own code belongs to LinguaCE (see LICENSE.txt). The website bundles the following third-party fonts (folder fonts/, declared in fonts.css). They are
 distributed as served by Google Fonts (per-script subsets, no other change by us), under the SIL
 Open Font License, Version 1.1, reproduced in full below.
 

@@ -514,3 +514,32 @@ body.web #btnClear:not(.undo):hover, body.web #btnClear:not(.undo):focus-visible
 .accord-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 14px; }
 .accord-actions a { display: inline-flex; align-items: center; min-height: 44px; color: var(--link); font-weight: 600; }
 @media (max-width: 520px) { #srvBtn, .accord-actions button, .accord-actions a { min-height: 52px; } .accord-actions button { flex: 1 1 130px; } }
+
+/* ---- Lecture d'image et suggestions : le style de l'extension, aux tailles du site ---- */
+body.web .img-row { margin-top: 12px; }
+body.web .img-row .head-btn { flex: 0 1 auto; min-height: 40px; padding: 6px 16px; }
+body.web .img-box { margin-bottom: 12px; }
+body.web .img-foot { font-size: 14px; margin-top: 8px; }
+body.web .img-close { width: 34px; height: 34px; top: 8px; right: 8px; font-size: 15px; }
+body.web .img-crop i { width: 26px; height: 26px; }
+@media (max-width: 520px) { body.web .img-row .head-btn { flex: 1 1 0; } }
+@media (pointer: coarse) { body.web .img-row .head-btn { min-height: 44px; } body.web .img-close { width: 44px; height: 44px; } body.web .img-crop i { width: 34px; height: 34px; } }
+body.web .sug { border-radius: 14px; }
+body.web .sug-m { height: 40px; padding: 0 14px; font-size: 18px; }
+body.web .sug-s { font-size: 15px; }
+@media (pointer: coarse) { body.web .sug-m { height: 46px; } }
+/* la question reste dans la page, sous la saisie : posée en bas de l'écran, le clavier du téléphone la cacherait */
+body.web .sug-q { position: static; margin-top: 12px; box-shadow: none; font-size: 14px; }
+body.web .sug-qt { font-size: 15px; }
+body.web .sug-q button { min-height: 40px; font-size: 14px; }
+@media (pointer: coarse) { body.web .sug-q button { min-height: 44px; } }
+.accord-choix { display: flex; align-items: flex-start; gap: 10px; margin-top: 16px; font-weight: 600; cursor: pointer; }
+.accord-choix input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--brand); }
+.accord .accord-aide { margin: 4px 0 0; font-size: 14px; color: var(--n-text2); }
+/* téléphone : la page est affichée à 85 %, 52 px y font 44 px sous le doigt */
+@media (max-width: 520px) {
+  body.web .img-row .head-btn, body.web .sug-q button { min-height: 52px; }
+  body.web .sug-m { height: 52px; }
+  body.web .img-close { width: 52px; height: 52px; }
+  .accord-choix { min-height: 52px; align-items: center; margin-top: 10px; }
+}

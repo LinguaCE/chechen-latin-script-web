@@ -23,13 +23,13 @@
     }
     function cancel() { if (job) settle(job, job.resolve, null); }
     // Promesse du résultat, ou de null si la demande a été remplacée ou annulée. Rejetée (e.code) si le serveur n'a pas répondu.
-    function convert(text, sens) {
+    function convert(text, sens, mot) { // mot : suggestions demandées en même temps (suggestions.js), facultatif
       cancel();
       return new Promise(function (resolve, reject) {
         var j = job = { resolve: resolve, timer: 0 };
         onBusy(true);
         j.timer = setTimeout(function () {
-          root.CLS_SERVEUR.convertir(text, sens).then(function (r) { settle(j, resolve, r); }, function (e) { settle(j, reject, e); });
+          root.CLS_SERVEUR.convertir(text, sens, mot).then(function (r) { settle(j, resolve, r); }, function (e) { settle(j, reject, e); });
         }, DEBOUNCE);
       });
     }

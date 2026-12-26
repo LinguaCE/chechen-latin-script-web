@@ -50,9 +50,24 @@
         <button id="btnSwap" class="swap-btn" type="button"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 4 8l4 4M4 8h16M16 12l4 4-4 4M20 16H4"/></svg> <span id="lblSwap">Swap direction</span></button>
       </div>
     </div>
+    <!-- Image à lire (image.js) : vignette recadrable -->
+    <div id="imgBox" class="img-box" hidden>
+      <div class="img-stage">
+        <div class="img-frame">
+          <canvas id="imgView"></canvas>
+          <div id="imgCrop" class="img-crop"><i data-c="0"></i><i data-c="1"></i><i data-c="2"></i><i data-c="3"></i></div>
+        </div>
+        <button id="imgClose" class="img-close" type="button">✕</button>
+      </div>
+      <div class="img-foot"><span id="imgHint"></span><span id="imgState" role="status"></span></div>
+    </div>
     <textarea id="input" dir="auto" spellcheck="false" rows="1" autocomplete="off" autocapitalize="off" placeholder=""></textarea>
 
     <button id="misalHint" class="misal-hint" type="button">✎ <span id="lblMisal">Masal</span></button>
+    <div id="imgRow" class="img-row">
+      <button id="btnImage" class="head-btn" type="button"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg><span id="lblImage"></span></button>
+      <input id="imgFile" type="file" accept="image/*" hidden>
+    </div>
     <div id="srvMsg" class="srv-msg" role="status" hidden><span id="srvText"></span><button id="srvBtn" type="button"></button></div>
 
     <!-- Résultat (apparaît dès qu'il y a du texte) -->
@@ -104,6 +119,8 @@
     <h2 id="aTitre"></h2>
     <p id="aIntro"></p>
     <h3 id="aEnvoiT"></h3><p id="aEnvoi"></p>
+    <h3 id="aJamaisT"></h3><p id="aJamais"></p>
+    <label class="accord-choix"><input type="checkbox" id="aSug"><span id="aSugL"></span></label><p id="aSugNote" class="accord-aide"></p>
     <h3 id="aGardeT"></h3><p id="aGarde"></p><p id="aTotaux"></p>
     <p class="accord-note"><span id="aRefus"></span> <span id="aChange"></span></p>
     <div class="accord-actions">
@@ -118,6 +135,9 @@
   <script src="share.js"></script>
   <script src="serveur.js"></script>
   <script src="bigtext.js"></script>
+  <script src="suggestions.js"></script>
+  <script src="ocr.js"></script>
+  <script src="image.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

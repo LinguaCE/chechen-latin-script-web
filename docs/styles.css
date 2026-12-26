@@ -703,6 +703,64 @@
     body.wide textarea#input { max-height: 190px; }
     body.wide #output { max-height: 200px; }
   
+/* Lecture d'image (vignette, boutons). Variables de couleurs de popup.htm : clair et sombre. */
+.img-row { display: flex; gap: 8px; margin-top: 8px; }
+.img-row[hidden], .img-box[hidden], .img-msg[hidden] { display: none; }
+html.panel .img-row { margin-bottom: 5px; }   /* la poignée de partage ne doit pas mordre sur les boutons */
+.img-row .head-btn { flex: 1 1 0; min-width: 0; height: auto; min-height: 34px; padding: 4px 10px; line-height: 1.25; }
+.img-row .head-btn svg { flex: none; }
+.img-msg { margin: 6px 2px 0; font-size: 12.5px; line-height: 1.35; color: var(--n-text2); }
+.img-box { margin-bottom: 8px; flex: none; }
+.img-stage { position: relative; width: fit-content; max-width: 100%; margin: 0 auto; }
+/* panneau, image affichée : le résultat garde au moins quelques lignes (le panneau défile s'il est trop bas) */
+html.panel body.avec-image textarea#input { min-height: 72px; }
+html.panel body.avec-image .out-block { min-height: 128px; }
+.img-frame { position: relative; line-height: 0; overflow: hidden; border-radius: 8px; }
+#imgView { display: block; }
+.img-crop { position: absolute; border: 1px solid var(--eugenia-red); box-sizing: border-box; box-shadow: 0 0 0 2000px rgba(0,0,0,.38); touch-action: none; }
+.img-crop i { position: absolute; width: 18px; height: 18px; border: 0 solid #D22B35; box-sizing: border-box; }
+.img-crop i[data-c="0"] { left: -1px; top: -1px; border-width: 4px 0 0 4px; cursor: nwse-resize; border-radius: 6px 0 0 0; }
+.img-crop i[data-c="1"] { right: -1px; top: -1px; border-width: 4px 4px 0 0; cursor: nesw-resize; border-radius: 0 6px 0 0; }
+.img-crop i[data-c="2"] { right: -1px; bottom: -1px; border-width: 0 4px 4px 0; cursor: nwse-resize; border-radius: 0 0 6px 0; }
+.img-crop i[data-c="3"] { left: -1px; bottom: -1px; border-width: 0 0 4px 4px; cursor: nesw-resize; border-radius: 0 0 0 6px; }
+.img-close { position: absolute; right: 4px; top: 22px; width: 26px; height: 26px; padding: 0; border-radius: 50%; cursor: pointer;
+  background: var(--n-surface); color: var(--red-text); border: 1.5px solid rgba(210,43,53,.6); font: 700 13px/1 sans-serif; }
+.img-close:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.img-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2px 10px; margin-top: 5px; font-size: 12px; color: var(--n-text3); }
+.img-foot #imgState { color: var(--n-text2); font-weight: 600; margin-inline-start: auto; }
+body.depot #cardTranscriber { outline: 2px dashed var(--brand); outline-offset: -4px; }
+/* message du service de conversion (accord, connexion) */
+.srv-msg { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; margin-top: 10px; flex: none;
+  padding: 9px 12px; border: 1px solid rgba(210,43,53,.45); border-radius: 12px; background: rgba(210,43,53,.07); font-size: 13px; line-height: 1.35; color: var(--n-text); }
+.srv-msg[hidden], #srvBtn[hidden] { display: none; }
+.srv-msg span { flex: 1 1 140px; }
+#srvBtn { font: 600 13px 'Hanken Grotesk', sans-serif; cursor: pointer; border-radius: 10px; padding: 7px 14px; border: 1px solid var(--brand); background: var(--n-surface); color: var(--link); }
+#srvBtn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+/* Suggestions de mots (suggestions.js) : la liste se pose sous la saisie, sans déplacer le reste */
+#cardTranscriber { position: relative; }
+.sug { position: absolute; z-index: 15; width: max-content; min-width: 150px; border: 1px solid var(--n-line2); border-radius: 12px; overflow: hidden; background: var(--n-surface); box-shadow: 0 10px 26px rgba(22, 38, 27, .18); }
+.sug[hidden] { display: none; }
+.sug-m { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-top: 1px solid var(--n-line); color: var(--n-text); font: 500 15px 'Noto Sans', 'Hanken Grotesk', sans-serif; cursor: pointer; }
+.sug-m:first-child { border-top: 0; }
+.sug-m.un, .sug-m:hover { background: var(--accent-tint); }
+.sug-m.un .sug-w { font-weight: 600; }
+.sug-w { flex: 0 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sug-s { flex: 0 1 auto; min-width: 0; font: 400 13px 'Hanken Grotesk', 'Noto Sans', sans-serif; color: var(--n-text2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sug-k, .sug-ru { flex: none; font: 600 10px 'Hanken Grotesk', sans-serif; color: var(--n-text2); border: 1px solid var(--n-line2); border-radius: 4px; padding: 1px 4px; background: var(--n-surface); }
+.sug-k { margin-inline-start: auto; }
+@media (hover: none) { .sug-k { display: none; } }
+/* La question (suggestions coupées au départ) : posée en bas de la fenêtre, sans déplacer le reste ni cacher le résultat */
+.sug-q { position: fixed; z-index: 14; left: 16px; right: 16px; bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 12px 14px; box-shadow: 0 10px 26px rgba(22, 38, 27, .22); border: 1px solid var(--accent-border); border-radius: 12px; background: var(--accent-tint); color: var(--n-text); font: 400 13px/1.4 'Hanken Grotesk', 'Noto Sans', sans-serif; }
+.sug-qt { flex: 1 0 100%; font-size: 14px; font-weight: 600; }
+.sug-qn { flex: 1 0 100%; color: var(--n-text2); }
+.sug-q button { font: 600 13px 'Hanken Grotesk', 'Noto Sans', sans-serif; min-height: 32px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--brand); background: var(--n-surface); color: var(--link); cursor: pointer; }
+.sug-q button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+/* Fin d'une expression, en gris après le curseur */
+.sug-calque { position: absolute; z-index: 2; box-sizing: border-box; border-style: solid; border-color: transparent; color: transparent; white-space: pre-wrap; overflow-wrap: break-word; pointer-events: none; }
+.sug-calque[hidden] { display: none; }
+.sug-gris { color: var(--n-text2); opacity: .72; pointer-events: auto; cursor: pointer; }
+.sug-calque .sug-k { margin-inline-start: 6px; vertical-align: 2px; line-height: 1; }
 /* ---- Surcharges propres à la version web (ajoutées APRÈS la feuille de style de la popup de l'extension) ---- */
 
 /* ---- Couleurs : charte LinguaCE (linguace.org, décembre 2026) + RÔLES, comme popup.htm ----
@@ -1219,3 +1277,32 @@ body.web #btnClear:not(.undo):hover, body.web #btnClear:not(.undo):focus-visible
 .accord-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 14px; }
 .accord-actions a { display: inline-flex; align-items: center; min-height: 44px; color: var(--link); font-weight: 600; }
 @media (max-width: 520px) { #srvBtn, .accord-actions button, .accord-actions a { min-height: 52px; } .accord-actions button { flex: 1 1 130px; } }
+
+/* ---- Lecture d'image et suggestions : le style de l'extension, aux tailles du site ---- */
+body.web .img-row { margin-top: 12px; }
+body.web .img-row .head-btn { flex: 0 1 auto; min-height: 40px; padding: 6px 16px; }
+body.web .img-box { margin-bottom: 12px; }
+body.web .img-foot { font-size: 14px; margin-top: 8px; }
+body.web .img-close { width: 34px; height: 34px; top: 8px; right: 8px; font-size: 15px; }
+body.web .img-crop i { width: 26px; height: 26px; }
+@media (max-width: 520px) { body.web .img-row .head-btn { flex: 1 1 0; } }
+@media (pointer: coarse) { body.web .img-row .head-btn { min-height: 44px; } body.web .img-close { width: 44px; height: 44px; } body.web .img-crop i { width: 34px; height: 34px; } }
+body.web .sug { border-radius: 14px; }
+body.web .sug-m { height: 40px; padding: 0 14px; font-size: 18px; }
+body.web .sug-s { font-size: 15px; }
+@media (pointer: coarse) { body.web .sug-m { height: 46px; } }
+/* la question reste dans la page, sous la saisie : posée en bas de l'écran, le clavier du téléphone la cacherait */
+body.web .sug-q { position: static; margin-top: 12px; box-shadow: none; font-size: 14px; }
+body.web .sug-qt { font-size: 15px; }
+body.web .sug-q button { min-height: 40px; font-size: 14px; }
+@media (pointer: coarse) { body.web .sug-q button { min-height: 44px; } }
+.accord-choix { display: flex; align-items: flex-start; gap: 10px; margin-top: 16px; font-weight: 600; cursor: pointer; }
+.accord-choix input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--brand); }
+.accord .accord-aide { margin: 4px 0 0; font-size: 14px; color: var(--n-text2); }
+/* téléphone : la page est affichée à 85 %, 52 px y font 44 px sous le doigt */
+@media (max-width: 520px) {
+  body.web .img-row .head-btn, body.web .sug-q button { min-height: 52px; }
+  body.web .sug-m { height: 52px; }
+  body.web .img-close { width: 52px; height: 52px; }
+  .accord-choix { min-height: 52px; align-items: center; margin-top: 10px; }
+}

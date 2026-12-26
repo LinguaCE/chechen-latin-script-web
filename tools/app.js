@@ -19,14 +19,14 @@
   // Page d'accord : deux phrases propres au site ; les autres viennent de l'extension (I.SRV).
   // ce : PROVISOIRE (anglais) en attendant la formulation tchétchène. Autres langues hors français : non relues. {lien} : nom du lien.
   var ACCORD_ENVOI = {
-    ce: 'Hoqu aġoŋ ṫe aẋ yazdeş ya çuqussu yoza.',
-    en: 'The text you type or paste on this page.',
-    fr: 'Le texte que vous écrivez ou collez sur cette page.',
-    ru: 'Текст, который вы вводите или вставляете на этой странице.',
-    de: 'Der Text, den Sie auf dieser Seite eingeben oder einfügen.',
-    tr: 'Bu sayfada yazdığınız veya yapıştırdığınız metin.',
-    es: 'El texto que escribe o pega en esta página.',
-    ar: 'النص الذي تكتبه أو تلصقه في هذه الصفحة.'
+    ce: 'Hoqu aġoŋ ṫe aẋ yazdeş ya çuqussu yoza a, ẋaŋ sürtaşkaẋ döşu yoza a.',
+    en: 'The text you type or paste on this page, and the text read in your images.',
+    fr: 'Le texte que vous écrivez ou collez sur cette page, et le texte lu dans vos images.',
+    ru: 'Текст, который вы вводите или вставляете на этой странице, и текст, прочитанный на ваших изображениях.',
+    de: 'Der Text, den Sie auf dieser Seite eingeben oder einfügen, und der in Ihren Bildern gelesene Text.',
+    tr: 'Bu sayfada yazdığınız veya yapıştırdığınız metin ve resimlerinizde okunan metin.',
+    es: 'El texto que escribe o pega en esta página, y el texto leído en sus imágenes.',
+    ar: 'النص الذي تكتبه أو تلصقه في هذه الصفحة، والنص المقروء في صورك.'
   };
   var ACCORD_CHANGE = {
     ce: 'Aġonaŋ buxẋeẋ dolçu « {lien} » ġönca mülxxaçu xenaẋ oyla xiyca yiş yu.',
@@ -64,7 +64,7 @@
   var el = {};
   ['input', 'lblCyr', 'lblLat', 'lblMisal', 'lblCopy', 'misalHint', 'outBlock', 'output', 'btnCopy', 'sub',
    'verFoot', 'lblLicense', 'lblContact', 'aboutLicense', 'aboutContact', 'privacyLink', 'themeSeg', 'srvMsg', 'srvText', 'srvBtn', 'btnAccord',
-   'accord', 'aTitre', 'aIntro', 'aEnvoiT', 'aEnvoi', 'aGardeT', 'aGarde', 'aTotaux', 'aRefus', 'aChange', 'aOui', 'aNon', 'aPolitique',
+   'accord', 'aTitre', 'aIntro', 'aEnvoiT', 'aEnvoi', 'aJamaisT', 'aJamais', 'aSug', 'aSugL', 'aSugNote', 'aGardeT', 'aGarde', 'aTotaux', 'aRefus', 'aChange', 'aOui', 'aNon', 'aPolitique',
    'btnReport', 'lblReport', 'btnReportProblem', 'reportNote',
    'btnShare', 'lblShare', 'shareMenu', 'btnShareProject', 'shareMenuProject',
    'langBtn', 'langMenu', 'langFlag', 'langCode',
@@ -168,6 +168,7 @@
     el.alphaCopy.title = t.copy + ' · ' + t.lat;   // ce bouton copie le texte latin, pas le résultat
     el.alphaCopy.setAttribute('aria-label', el.alphaCopy.title);
     applyServerTexts();
+    window.CLS_IMAGE.langue(state.lang, t.alphaClear);
     el.reportNote.textContent = REPORT_NOTE[state.lang] || REPORT_NOTE.en;
     el.lblReport.textContent = t.report;
     el.btnReportProblem.textContent = t.reportProblem;
@@ -327,25 +328,32 @@
     el.btnAccord.textContent = t.lien;
     el.aTitre.textContent = t.titre; el.aIntro.textContent = t.intro;
     el.aEnvoiT.textContent = t.envoiT; el.aEnvoi.textContent = ACCORD_ENVOI[state.lang];
+    el.aJamaisT.textContent = t.jamaisT; el.aJamais.textContent = t.jamaisImage;
+    var s = window.CLS_SUG_TEXT[state.lang] || window.CLS_SUG_TEXT.en;
+    el.aSugL.textContent = s.option || s.question.replace(/\s*[?؟]$|^¿/g, ''); el.aSugNote.textContent = s.note;
     el.aGardeT.textContent = t.gardeT; el.aGarde.textContent = t.garde; el.aTotaux.textContent = t.totaux;
     el.aRefus.textContent = t.refus; el.aChange.textContent = ACCORD_CHANGE[state.lang].replace('{lien}', t.lien);
     el.aOui.textContent = t.oui; el.aNon.textContent = t.non;
     el.aPolitique.textContent = PRIVACY_LINK[state.lang] || PRIVACY_LINK.en;
     showServer(srvCode);
   }
-  function openAccord() { if (el.accord.open) return; if (el.accord.showModal) el.accord.showModal(); else el.accord.setAttribute('open', ''); el.accord.scrollTop = 0; }
+  function openAccord() { if (el.accord.open) return; el.aSug.checked = window.CLS_SERVEUR.suggestions(); if (el.accord.showModal) el.accord.showModal(); else el.accord.setAttribute('open', ''); el.accord.scrollTop = 0; }
   function closeAccord() { if (el.accord.close) el.accord.close(); else el.accord.removeAttribute('open'); }
   function choose(yes) { window.CLS_SERVEUR.accord(yes); closeAccord(); followAccord(); }
   // le choix vient d'être fait, ici ou dans un autre onglet du site
-  function followAccord() { showServer(window.CLS_SERVEUR.accord() ? '' : 'accord'); run(); }
+  function followAccord() { var yes = window.CLS_SERVEUR.accord(); showServer(yes ? '' : 'accord'); if (yes) again(); else run(); }
+  // ce que « Réessayer » (ou l'accord donné) reprend : la correction d'un texte lu dans une image, sinon la conversion
+  var srvRetry = null;
+  function again() { var f = srvRetry; srvRetry = null; if (f) f(); else run(); }
   function initServer() {
-    el.srvBtn.addEventListener('click', function () { if (srvCode === 'accord') openAccord(); else { showServer(''); run(); } });
+    el.srvBtn.addEventListener('click', function () { if (srvCode === 'accord') openAccord(); else { showServer(''); again(); } });
+    el.aSug.addEventListener('change', function () { window.CLS_SERVEUR.suggestions(el.aSug.checked); });
     el.btnAccord.addEventListener('click', openAccord);
     el.aOui.addEventListener('click', function () { choose(true); });
     el.aNon.addEventListener('click', function () { choose(false); });
     el.accord.addEventListener('click', function (e) { if (e.target === el.accord) closeAccord(); });   // clic à côté : rien n'est choisi
     window.addEventListener('storage', function (e) { if (e.key === 'clsAccord' || e.key === null) followAccord(); });
-    window.addEventListener('online', function () { if (srvCode === 'reseau') { showServer(''); run(); } });
+    window.addEventListener('online', function () { if (srvCode === 'reseau') { showServer(''); again(); } });
     if (!window.CLS_SERVEUR.accord()) showServer('accord');
   }
 
@@ -364,6 +372,7 @@
   function run() {
     var value = el.input.value, dir = state.dir;
     bigText.cancel();
+    var word = window.CLS_SUG.demande(state.lang);   // mot en cours de frappe : ses suggestions viennent avec la conversion
     if (value) endUndo();                        // toute autre modification du texte rend la corbeille
     el.btnClear.hidden = !value && !undoText;
     el.alphaCopy.hidden = !value || dir !== 'lc';
@@ -378,7 +387,7 @@
     if (!window.CLS_SERVEUR.accord()) { noResult(); showServer('accord'); return; }
     showOut(true);
     var current = function () { return el.input.value === value && state.dir === dir; };
-    bigText.convert(value, dir === 'lc' ? 'cyrillique' : 'latin').then(function (result) {
+    bigText.convert(value, dir === 'lc' ? 'cyrillique' : 'latin', word).then(function (result) {
       if (result === null || !current()) return;   // le texte ou le sens a changé entre-temps
       showServer('');
       if (dir === 'lc') { revParts = result; renderReverse(-1); } else window.CLS_BIG.render(el.output, result || ' ');
@@ -390,7 +399,9 @@
   }
 
   var draftTimer = null;
-  function onInput() {
+  function onInput(e) {
+    window.CLS_SUG.frappe(placing ? null : e);
+    srvRetry = null;
     autoResize();
     run();
     clearTimeout(draftTimer);
@@ -449,11 +460,14 @@
   }
   // Remplace tout le texte en laissant au navigateur la mémoire de l'ancien. Sur téléphone on affecte directement :
   // il faudrait sélectionner le champ, ce qui rouvrirait le clavier du système (et il n'y a pas de Ctrl+Z).
+  var placing = false;   // texte posé par le site, pas tapé : ni liste de mots, ni suite en gris
   function typeOver(text) {
     if (!isTouchDevice()) {
       el.input.focus();
       el.input.select();
+      placing = true;
       try { document.execCommand(text ? 'insertText' : 'delete', false, text); } catch (e) { /* non géré */ }
+      placing = false;
     }
     if (el.input.value !== text) el.input.value = text;
   }
@@ -1135,6 +1149,7 @@
     el.input.placeholder = lc ? t.alphaPh : t.ph;
     el.input.dir = lc ? 'ltr' : 'auto';
     el.output.dir = lc ? 'auto' : 'ltr';
+    window.CLS_IMAGE.sens(state.dir);
     var name = SWAP_LABEL[state.lang] || SWAP_LABEL.en;
     el.lblSwap.textContent = name;
     el.btnSwap.title = name;
@@ -1219,6 +1234,16 @@
     s.setAttribute('data-goatcounter', 'https://' + STATS_CODE + '.goatcounter.com/count');
     document.head.appendChild(s);
   }
+
+  // ---------- Texte lu dans une image (image.js) : il va dans la saisie, Ctrl+Z redonne l'ancien ----------
+  window.CLS_APP = {
+    ecrire: function (text) {
+      endUndo();
+      if (state.dir !== 'cl') { state.dir = 'cl'; lsSet(DIR_KEY, 'cl'); applyDirection(); }
+      typeOver(text); onInput(); el.input.scrollTop = 0;
+    },
+    erreur: function (code, retry) { showServer(code); srvRetry = retry || null; }
+  };
 
   // ---------- Démarrage ----------
   function init() {

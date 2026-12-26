@@ -4,6 +4,7 @@ Convertisseur **cyrillique tchétchène ⇄ latin (1992)**, un projet de LinguaC
 
 - La conversion est faite par le serveur de LinguaCE, **avec l'accord du visiteur**. Le texte n'est pas conservé. Le moteur de conversion est privé : il n'est pas dans ce dépôt.
 - 8 langues d'interface, lettres latines à toucher, partage, bouton « Signaler » (formulaire Google, envoyé seulement par la personne).
+- Lecture d'image dans le navigateur (l'image n'est jamais envoyée ; seul le texte lu est corrigé par le serveur) et suggestions de mots facultatives, avec un accord séparé.
 - Le site peut être installé sur l'écran d'accueil. Il s'ouvre hors ligne, mais convertir demande Internet.
 - Les visites sont comptées de façon anonyme avec GoatCounter, sans cookie (`tools/config.json` ; code vide : aucun comptage).
 
