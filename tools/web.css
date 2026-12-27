@@ -156,10 +156,14 @@ body.web textarea#input::placeholder { color: var(--placeholder); font-weight: 5
 body.web textarea#input:hover { border-color: var(--border-field-hover); }
 body.web textarea#input:focus { background: var(--surface); border-color: var(--brand); box-shadow: 0 0 0 5px rgba(var(--cossack-rgb), .18); }
 
+/* bouton propre au site : l'extension n'en a plus */
 body.web .misal-hint {
-  margin-top: 12px; padding: 8px 14px; border-radius: 999px; font-size: 13px;
+  display: inline-flex; align-items: center; gap: 6px; cursor: pointer; transition: color .2s, border-color .2s;
+  margin-top: 12px; padding: 8px 14px; border-radius: 999px; font: 600 13px 'Hanken Grotesk', sans-serif;
   background: var(--surface); border: 1.5px dashed var(--border-field-hover); color: var(--accent);
 }
+body.web .misal-hint:active { transform: scale(.96); }
+@media (prefers-reduced-motion: reduce) { body.web .misal-hint:active { transform: none; } }
 body.web .misal-hint:hover { background: var(--chip-bg); border-style: solid; color: var(--accent-deep); }
 
 /* ---- Résultat : panneau olive clair ---- */
