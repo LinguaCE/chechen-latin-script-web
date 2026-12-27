@@ -5,13 +5,14 @@
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   var image = null, recadre = null, numero = 0, ecriture = false, statut = '', mots = window.CLS_I18N.IMG.en;
+  var retiree = null, minuteur = 0, demande = [null], effacer = '';
 
   function redire() { $('imgState').textContent = statut === '…' ? '…' : statut ? mots[statut] : ''; }
   function dire(s) { statut = s; redire(); }
-  function langue(code, effacer) {
+  function langue(code, nomEffacer) {
     mots = window.CLS_I18N.IMG[code] || window.CLS_I18N.IMG.en;
     $('lblImage').textContent = mots.insert; $('btnImage').title = mots.insert; $('imgHint').textContent = mots.hint;
-    $('imgClose').title = effacer; $('imgClose').setAttribute('aria-label', effacer);
+    effacer = nomEffacer; bouton();
     redire();
   }
   // latin → cyrillique : la lecture d'image ne produit que du cyrillique, le bouton est retiré
@@ -32,25 +33,55 @@
   }
 
   // ---- l'image et son recadrage
-  function fermer() { numero++; image = null; recadre = null; $('imgBox').hidden = true; dire(''); }
+  function cacher() { numero++; image = null; recadre = null; dire(''); }
+  function fermer() { cacher(); oublier(); }
+  // Une image enlevée peut revenir pendant 6 s, avec son recadrage : par la flèche qui remplace la croix, ou par celle de la corbeille
+  // (qui la garde elle-même). Elle reste en mémoire seulement.
+  function bouton() {
+    var nom = retiree ? '↶' : effacer;   // la flèche : rien à traduire
+    $('imgBox').classList.toggle('retiree', !!retiree);
+    $('imgClose').title = nom; $('imgClose').setAttribute('aria-label', nom);
+  }
+  function oublier() { clearTimeout(minuteur); retiree = null; bouton(); if (!image) $('imgBox').hidden = true; }
+  function enlever() {
+    var s = image && { image: image, recadre: recadre, statut: statut, texte: $('input').value, demande: demande };
+    fermer();
+    return s;
+  }
+  function remettre(s) {
+    oublier(); numero++;
+    image = s.image; recadre = s.recadre;
+    $('imgBox').hidden = false;
+    dessiner();
+    var intact = $('input').value === s.texte;   // texte changé entre-temps : il n'est pas remplacé
+    if (intact && s.statut === '…') lire.apply(null, s.demande); else dire(intact ? s.statut : '');
+  }
+  function croix() {
+    if (retiree) { remettre(retiree); return; }
+    retiree = enlever();
+    if (!retiree) return;
+    $('imgBox').hidden = false; bouton();
+    minuteur = setTimeout(oublier, 6000);
+  }
   function entiere() { return { x0: 0, y0: 0, x1: image.naturalWidth, y1: image.naturalHeight }; }
   function charger(fichier) {
     var moi = ++numero, img = new Image(), url = URL.createObjectURL(fichier);
     img.onload = function () {
       URL.revokeObjectURL(url);
       if (moi !== numero) return;
+      oublier();
       image = img; recadre = entiere();
       $('imgBox').hidden = false;
       dessiner();
       lire(null);
     };
     // fichier illisible : la vignette de l'image précédente, s'il y en a une, reste en place
-    img.onerror = function () { URL.revokeObjectURL(url); if (moi !== numero) return; if (!image) { $('imgBox').hidden = false; $('imgView').width = $('imgView').height = 0; $('imgView').style.width = $('imgView').style.height = '0'; } dire('none'); };
+    img.onerror = function () { URL.revokeObjectURL(url); if (moi !== numero) return; oublier(); if (!image) { $('imgBox').hidden = false; $('imgView').width = $('imgView').height = 0; $('imgView').style.width = $('imgView').style.height = '0'; } dire('none'); };
     img.src = url;
   }
   function dessiner() {
     if (!image) return;
-    var toile = $('imgView'), cadre = $('imgBox').clientWidth || 340, haut = Math.min(300, Math.max(150, Math.round(window.innerHeight * 0.34)));
+    var toile = $('imgView'), cadre = $('imgTop').clientWidth - $('imgClose').offsetWidth - 8, haut = Math.min(300, Math.max(150, Math.round(window.innerHeight * 0.34)));
     var k = Math.min(cadre / image.naturalWidth, haut / image.naturalHeight), w = Math.max(24, Math.round(image.naturalWidth * k)), h = Math.max(24, Math.round(image.naturalHeight * k));
     var d = window.devicePixelRatio || 1;
     toile.style.width = w + 'px'; toile.style.height = h + 'px'; toile.width = Math.round(w * d); toile.height = Math.round(h * d);
@@ -67,6 +98,7 @@
   function lire(zones) {
     var moi = ++numero, img = image, encore = function () { return moi === numero; };
     var tout = [{ zone: entiere() }];
+    demande = [zones];
     dire('…');
     lecteur().then(function () {
       if (!encore()) return null;
@@ -131,8 +163,7 @@
   // ---- branchements
   $('btnImage').addEventListener('click', function () { $('imgFile').click(); });
   $('imgFile').addEventListener('change', function () { if (this.files[0]) charger(this.files[0]); this.value = ''; });
-  $('imgClose').addEventListener('click', fermer);
-  $('btnClear').addEventListener('click', function () { if (image) fermer(); });
+  $('imgClose').addEventListener('click', croix);
   $('input').addEventListener('input', function () { if (!ecriture) { numero++; if (statut) dire(''); } });
   document.addEventListener('paste', function (e) {
     var d = e.clipboardData, it = d && Array.prototype.find.call(d.items, function (i) { return i.type.indexOf('image/') === 0; });
@@ -151,5 +182,5 @@
   });
   window.addEventListener('resize', dessiner);
 
-  window.CLS_IMAGE = { langue: langue, sens: sens };
+  window.CLS_IMAGE = { langue: langue, sens: sens, enlever: enlever, remettre: remettre };
 })();

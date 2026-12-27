@@ -442,7 +442,7 @@
 
   // ---------- Corbeille annulable ----------
   // Elle efface « comme au clavier » : Ctrl+Z (⌘+Z) ramène le texte. La flèche qui la remplace 6 s fait de même.
-  var undoText = '', undoTimer = 0;
+  var undoText = '', undoImage = null, undoTimer = 0;   // undoImage : l'image lue, enlevée avec le texte (image.js)
   var UNDO_KEYS = /Mac/.test(navigator.platform) ? '⌘+Z' : 'Ctrl+Z';   // nom de la flèche : rien à traduire
   function setClearMode(undo) {
     var t = T[state.lang] || T[DEFAULT_LANGUAGE];
@@ -453,7 +453,7 @@
   }
   function endUndo() {
     if (!undoText) return;
-    undoText = '';
+    undoText = ''; undoImage = null;
     clearTimeout(undoTimer);
     setClearMode(false);
     el.btnClear.hidden = !el.input.value;
@@ -472,18 +472,20 @@
     if (el.input.value !== text) el.input.value = text;
   }
   function clearInput() {
-    var text = undoText;
+    var text = undoText, image = undoImage;
     if (isTouchDevice()) hideSoftKeyboard();
     if (text) {                       // la flèche : on remet le texte
       endUndo();
       typeOver(text);
       onInput();
+      if (image) window.CLS_IMAGE.remettre(image);
       return;
     }
     if (!el.input.value) return;
     text = el.input.value;
+    image = window.CLS_IMAGE.enlever();
     typeOver('');
-    undoText = text;
+    undoText = text; undoImage = image;
     setClearMode(true);
     onInput();
     undoTimer = setTimeout(endUndo, 6000);

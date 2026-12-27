@@ -52,12 +52,14 @@
     </div>
     <!-- Image à lire (image.js) : vignette recadrable -->
     <div id="imgBox" class="img-box" hidden>
+      <div id="imgTop" class="img-top">
       <div class="img-stage">
         <div class="img-frame">
           <canvas id="imgView"></canvas>
           <div id="imgCrop" class="img-crop"><i data-c="0"></i><i data-c="1"></i><i data-c="2"></i><i data-c="3"></i></div>
         </div>
-        <button id="imgClose" class="img-close" type="button">✕</button>
+      </div>
+      <button id="imgClose" class="img-close" type="button"><span aria-hidden="true">✕</span><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
       </div>
       <div class="img-foot"><span id="imgHint"></span><span id="imgState" role="status"></span></div>
     </div>

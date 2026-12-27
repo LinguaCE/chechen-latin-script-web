@@ -43,7 +43,7 @@ const ck = (n, v, d) => { v ? ok++ : ko++; console.log((v ? '  OK    ' : '  ECHE
     ck('pas de question sur les suggestions après une image', await ev(`!document.getElementById('sugQ')`));
     await ev(`window.scrollTo(0,0),1`); await photo('image');
     ck('pas de défilement horizontal', await ev(`document.documentElement.scrollWidth<=innerWidth`));
-    await clic('#imgClose'); ck('vignette fermée', await ev(`document.getElementById('imgBox').hidden`));
+    await clic('#imgClose'); ck('vignette fermée, flèche pour la ramener', await ev(`document.getElementById('imgBox').classList.contains('retiree')`));
 
     console.log('== Suggestions'); await vider(); envois.length = 0;
     await taper('до'); ck('question posée une fois', await attendre(`!!document.getElementById('sugQ')`)); await photo('question');

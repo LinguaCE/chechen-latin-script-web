@@ -631,7 +631,7 @@
       background: linear-gradient(160deg,var(--brand-light),var(--brand-dark));
       color: #fff; font: 700 15px 'Hanken Grotesk', sans-serif; cursor: pointer;
       box-shadow: 0 8px 18px rgba(var(--cossack-rgb),.30);
-      transition: filter .15s;
+      position: relative; transition: transform .2s, box-shadow .2s, filter .2s;
     }
     .btn-primary:hover { filter: brightness(1.05); }
     .btn-primary:disabled { opacity: .45; cursor: not-allowed; filter: grayscale(.4); }
@@ -639,9 +639,29 @@
     .btn-secondary {
       flex: 1; border: 1px solid var(--n-line2); border-radius: 14px; padding: 14px;
       background: var(--n-surface); color: var(--n-text2); font: 600 15px 'Hanken Grotesk', sans-serif; cursor: pointer;
-      transition: background .15s;
+      position: relative; box-shadow: 0 2px 4px rgba(0,0,0,.08); transition: transform .2s, background .2s, border-color .2s, box-shadow .2s;
     }
     .btn-secondary:hover { background: var(--n-surface2); }
+    /* Appui : le bouton s'enfonce tout de suite et remonte doucement (un clic très bref se voit aussi) */
+    .btn-primary:active:not(:disabled) { transform: translateY(3px) scale(.97); box-shadow: 0 1px 2px rgba(var(--cossack-rgb),.4), inset 0 2px 5px rgba(0,0,0,.28); filter: brightness(.88); transition-duration: .04s; }
+    .btn-secondary:active { transform: translateY(3px) scale(.97); background: var(--accent-tint); border-color: var(--brand); box-shadow: inset 0 2px 4px rgba(0,0,0,.14); transition-duration: .04s; }
+    /* Suite du clic (popup.js) : anneau si le travail dure plus de 0,4 s, croix si la page n'a pas pu répondre ; rien quand tout va bien, la page elle-même change.
+       Le signe prend la place du mot, au centre : à côté, il toucherait le texte dans les langues aux mots longs. */
+    .btn-primary { --signe: #fff; }
+    .btn-secondary { --signe: var(--n-text2); }
+    .en-cours { animation: btn-cache .01s .4s forwards; }
+    .rate { color: transparent; }
+    .en-cours::before, .rate::before { content: ''; position: absolute; left: 50%; top: 50%; box-sizing: border-box; color: var(--signe); }
+    .en-cours::before { width: 18px; height: 18px; margin: -9px 0 0 -9px; border: 2.5px solid currentColor; border-top-color: transparent; border-radius: 50%; animation: btn-tourne .8s linear infinite, btn-vient .15s .4s backwards; }
+    .rate::before { content: '✕'; width: 20px; margin: -10px 0 0 -10px; text-align: center; font: 700 18px/20px sans-serif; animation: btn-vient .2s; }
+    @keyframes btn-cache { to { color: transparent; } }
+    @keyframes btn-tourne { to { transform: rotate(360deg); } }
+    @keyframes btn-vient { from { opacity: 0; } }
+    .btn-copy:active, .misal-hint:active, .lang-btn:active, .info-btn:active { transform: scale(.96); }
+    @media (prefers-reduced-motion: reduce) {
+      .btn-primary:active:not(:disabled), .btn-secondary:active, .btn-copy:active, .misal-hint:active, .lang-btn:active, .info-btn:active { transform: none; }
+      .en-cours::before { animation-duration: 3s, .01s; }
+    }
 
     .version {
       text-align: center;
@@ -711,7 +731,9 @@ html.panel .img-row { margin-bottom: 5px; }   /* la poignée de partage ne doit 
 .img-row .head-btn svg { flex: none; }
 .img-msg { margin: 6px 2px 0; font-size: 12.5px; line-height: 1.35; color: var(--n-text2); }
 .img-box { margin-bottom: 8px; flex: none; }
-.img-stage { position: relative; width: fit-content; max-width: 100%; margin: 0 auto; }
+/* la croix est à côté de l'image, jamais dessus : elle ne cache ni le texte, ni un coin à tirer */
+.img-top { display: flex; align-items: flex-start; gap: 8px; }
+.img-stage { position: relative; width: fit-content; margin: 0 auto; }
 /* panneau, image affichée : le résultat garde au moins quelques lignes (le panneau défile s'il est trop bas) */
 html.panel body.avec-image textarea#input { min-height: 72px; }
 html.panel body.avec-image .out-block { min-height: 128px; }
@@ -723,8 +745,18 @@ html.panel body.avec-image .out-block { min-height: 128px; }
 .img-crop i[data-c="1"] { right: -1px; top: -1px; border-width: 4px 4px 0 0; cursor: nesw-resize; border-radius: 0 6px 0 0; }
 .img-crop i[data-c="2"] { right: -1px; bottom: -1px; border-width: 0 4px 4px 0; cursor: nwse-resize; border-radius: 0 0 6px 0; }
 .img-crop i[data-c="3"] { left: -1px; bottom: -1px; border-width: 0 0 4px 4px; cursor: nesw-resize; border-radius: 0 0 0 6px; }
-.img-close { position: absolute; right: 4px; top: 22px; width: 26px; height: 26px; padding: 0; border-radius: 50%; cursor: pointer;
+.img-close { flex: none; display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; padding: 0; border-radius: 50%; cursor: pointer;
   background: var(--n-surface); color: var(--red-text); border: 1.5px solid rgba(210,43,53,.6); font: 700 13px/1 sans-serif; }
+.img-close .btn-ico { display: none; }
+/* image enlevée : pendant 6 s, une flèche au même endroit la ramène */
+.img-box.retiree .img-stage, .img-box.retiree .img-foot, .img-box.retiree .img-close span { display: none; }
+.img-box.retiree .img-top { justify-content: flex-end; }
+.img-box.retiree .img-close { color: var(--link); border-color: var(--accent-border); }
+.img-box.retiree .img-close .btn-ico { display: block; }
+/* la barre de défilement peut disparaître avec l'image : un second clic au même endroit doit encore toucher la flèche */
+.img-box.retiree .img-close { position: relative; }
+.img-box.retiree .img-close::before { content: ''; position: absolute; inset: -4px -20px; }
+.img-close:active, #srvBtn:active { transform: scale(.94); }
 .img-close:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .img-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2px 10px; margin-top: 5px; font-size: 12px; color: var(--n-text3); }
 .img-foot #imgState { color: var(--n-text2); font-weight: 600; margin-inline-start: auto; }
@@ -761,6 +793,7 @@ body.depot #cardTranscriber { outline: 2px dashed var(--brand); outline-offset: 
 .sug-calque[hidden] { display: none; }
 .sug-gris { color: var(--n-text2); opacity: .72; pointer-events: auto; cursor: pointer; }
 .sug-calque .sug-k { margin-inline-start: 6px; vertical-align: 2px; line-height: 1; }
+.sug-q button:active { transform: scale(.96); }
 /* ---- Surcharges propres à la version web (ajoutées APRÈS la feuille de style de la popup de l'extension) ---- */
 
 /* ---- Couleurs : charte LinguaCE (linguace.org, décembre 2026) + RÔLES, comme popup.htm ----
@@ -1267,6 +1300,8 @@ body.web #btnClear:not(.undo):hover, body.web #btnClear:not(.undo):focus-visible
 .srv-msg[hidden], #srvBtn[hidden] { display: none; }
 .srv-msg span { flex: 1 1 160px; }
 #srvBtn, .accord-actions button { font: 600 14px 'Hanken Grotesk', 'Noto Sans', sans-serif; cursor: pointer; border-radius: 11px; padding: 9px 18px; min-height: 44px; border: 1px solid var(--brand); background: var(--n-surface); color: var(--link); }
+.accord-actions button { transition: transform .2s, filter .2s; }
+.accord-actions button:active { transform: translateY(1px) scale(.975); filter: brightness(.92); transition-duration: .04s; }
 .accord-actions .accord-oui { background: linear-gradient(180deg, #2A7A35, #21612A); border-color: #1B4F22; color: #fff; }
 #srvBtn:focus-visible, .accord-actions :focus-visible { outline: 3px solid rgba(var(--cossack-rgb), .55); outline-offset: 2px; }
 .accord { box-sizing: border-box; width: min(600px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; margin: auto; padding: 22px 24px; border: 1px solid var(--n-line2); border-radius: 18px;
@@ -1283,7 +1318,7 @@ body.web .img-row { margin-top: 12px; }
 body.web .img-row .head-btn { flex: 0 1 auto; min-height: 40px; padding: 6px 16px; }
 body.web .img-box { margin-bottom: 12px; }
 body.web .img-foot { font-size: 14px; margin-top: 8px; }
-body.web .img-close { width: 34px; height: 34px; top: 8px; right: 8px; font-size: 15px; }
+body.web .img-close { width: 34px; height: 34px; font-size: 15px; }
 body.web .img-crop i { width: 26px; height: 26px; }
 @media (max-width: 520px) { body.web .img-row .head-btn { flex: 1 1 0; } }
 @media (pointer: coarse) { body.web .img-row .head-btn { min-height: 44px; } body.web .img-close { width: 44px; height: 44px; } body.web .img-crop i { width: 34px; height: 34px; } }

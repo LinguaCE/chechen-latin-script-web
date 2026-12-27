@@ -504,6 +504,8 @@ body.web #btnClear:not(.undo):hover, body.web #btnClear:not(.undo):focus-visible
 .srv-msg[hidden], #srvBtn[hidden] { display: none; }
 .srv-msg span { flex: 1 1 160px; }
 #srvBtn, .accord-actions button { font: 600 14px 'Hanken Grotesk', 'Noto Sans', sans-serif; cursor: pointer; border-radius: 11px; padding: 9px 18px; min-height: 44px; border: 1px solid var(--brand); background: var(--n-surface); color: var(--link); }
+.accord-actions button { transition: transform .2s, filter .2s; }
+.accord-actions button:active { transform: translateY(1px) scale(.975); filter: brightness(.92); transition-duration: .04s; }
 .accord-actions .accord-oui { background: linear-gradient(180deg, #2A7A35, #21612A); border-color: #1B4F22; color: #fff; }
 #srvBtn:focus-visible, .accord-actions :focus-visible { outline: 3px solid rgba(var(--cossack-rgb), .55); outline-offset: 2px; }
 .accord { box-sizing: border-box; width: min(600px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; margin: auto; padding: 22px 24px; border: 1px solid var(--n-line2); border-radius: 18px;
@@ -520,7 +522,7 @@ body.web .img-row { margin-top: 12px; }
 body.web .img-row .head-btn { flex: 0 1 auto; min-height: 40px; padding: 6px 16px; }
 body.web .img-box { margin-bottom: 12px; }
 body.web .img-foot { font-size: 14px; margin-top: 8px; }
-body.web .img-close { width: 34px; height: 34px; top: 8px; right: 8px; font-size: 15px; }
+body.web .img-close { width: 34px; height: 34px; font-size: 15px; }
 body.web .img-crop i { width: 26px; height: 26px; }
 @media (max-width: 520px) { body.web .img-row .head-btn { flex: 1 1 0; } }
 @media (pointer: coarse) { body.web .img-row .head-btn { min-height: 44px; } body.web .img-close { width: 44px; height: 44px; } body.web .img-crop i { width: 34px; height: 34px; } }

@@ -28,6 +28,11 @@ const ck = (n, v, d) => { v ? ok++ : ko++; console.log((v ? '  OK    ' : '  ECHE
     ck('accepté : image lue', await attendre(FINI, 15000)); const lignes = await ev(`document.getElementById('input').value.trim().split('\\n').length`);
     await attendre(`/[a-z]{4}/i.test(document.getElementById('output').textContent)`); await ev(`window.scrollTo(0,0),1`); await photo('clair-image');
 
+    const hors = await ev(`(()=>{const a=document.getElementById('imgClose').getBoundingClientRect(),b=document.getElementById('imgView').getBoundingClientRect();return a.left>=b.right&&a.right<=innerWidth&&document.documentElement.scrollWidth<=innerWidth})()`); ck('croix à côté de l’image, jamais dessus', hors);
+    const texte = await ev(`document.getElementById('input').value`), visible = `!document.getElementById('imgBox').hidden&&!document.getElementById('imgBox').classList.contains('retiree')`;
+    await ev(`document.getElementById('imgClose').click(),1`); const partie = await ev(visible); await photo('fleche'); await ev(`document.getElementById('imgClose').click(),1`); ck('croix puis flèche : image revenue, texte intact', !partie && await ev(visible) && await ev(FINI) && await ev(`document.getElementById('input').value`) === texte);
+    await ev(`document.getElementById('btnClear').click(),1`); await sleep(300); const vide = await ev(`document.getElementById('input').value===''&&document.getElementById('imgBox').hidden`); await ev(`document.getElementById('btnClear').click(),1`); await sleep(300); ck('corbeille puis flèche : texte et image revenus', vide && await ev(visible) && await ev(FINI) && await ev(`document.getElementById('input').value`) === texte);
+    await ev(`window.scrollTo(0,0),1`);
     // tirer le coin haut gauche (0) au-dessus de la dernière ligne, vers le bas
     const p = await ev(`(()=>{const v=document.getElementById('imgView').getBoundingClientRect(),i=document.querySelector('#imgCrop i[data-c="0"]').getBoundingClientRect();return{x:i.left+i.width/2,y:i.top+i.height/2,vx:v.left+v.width*0.02,vy:v.top+v.height*0.725}})()`);
     await br.send('Input.dispatchMouseEvent', { type: 'mousePressed', x: p.x, y: p.y, button: 'left', buttons: 1, clickCount: 1 }, s);
