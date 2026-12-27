@@ -250,8 +250,12 @@ body.web .banner .logo { width: 54px; height: 54px; margin: 0 6px 0 2px; }
 }
 .web-foot a, .web-link { color: var(--link); text-decoration: none; font-weight: 600; }
 .web-link { border: none; background: none; padding: 0; cursor: pointer; font-family: inherit; font-size: inherit; }
+.web-foot a { color: var(--info); } /* informations : bleu-vert, comme « À propos » dans l'extension ; les boutons, qui agissent, restent verts */
 .web-foot a:hover, .web-link:hover { text-decoration: underline; }
 .web-foot a:focus-visible, .web-link:focus-visible, .misal-hint:focus-visible, .btn-copy:focus-visible { outline: 3px solid rgba(var(--cossack-rgb), .55); outline-offset: 2px; border-radius: 6px; }
+.web-foot a:focus-visible, body.web .social-link:focus-visible { outline-color: var(--info); }
+body.web .social-link:not(.social-noir) { color: var(--info); }
+body.web .social-link:hover { background: var(--info-bg2); }
 
 /* écran assez large : la carte chevauche le bandeau et laisse voir le liseré du drapeau de chaque côté */
 @media (min-width: 720px) {
