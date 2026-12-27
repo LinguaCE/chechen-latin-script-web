@@ -1244,6 +1244,7 @@
       if (state.dir !== 'cl') { state.dir = 'cl'; lsSet(DIR_KEY, 'cl'); applyDirection(); }
       typeOver(text); onInput(); el.input.scrollTop = 0;
     },
+    sens: function (dir) { if (state.dir === dir) return; state.dir = dir; lsSet(DIR_KEY, dir); applyDirection(); run(); },
     erreur: function (code, retry) { showServer(code); srvRetry = retry || null; }
   };
 

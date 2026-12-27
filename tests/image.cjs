@@ -63,6 +63,12 @@ const ck = (n, v, d) => { v ? ok++ : ko++; console.log((v ? '  OK    ' : '  ECHE
 
     await ev(`document.getElementById('imgClose').click(),1`); await vider(); await ev(`document.getElementById('input').focus(),1`);
     for (const x of 'баркал') { await br.send('Input.insertText', { text: x }, s); await sleep(60); } ck('liste', await attendre(`!document.getElementById('sugList').hidden`)); await photo('clair-liste');
+    // côté latin : même bouton, passage au cyrillique une fois le texte lu, Ctrl+Z ramène le latin
+    await vider(); await ev(`document.getElementById('btnSwap').click(),1`); await sleep(300); await ev(`document.getElementById('input').focus(),1`); await br.send('Input.insertText', { text: 'mott' }, s); await sleep(500); await photo('latin');
+    const sens = `document.getElementById('lblCyr').textContent`, latin = await ev(sens); ck('mode latin : bouton image présent', await ev(`document.getElementById('btnImage').getBoundingClientRect().height>30`)); await mettre(); ck('image lue : passage en cyrillique tout seul', await attendre(FINI, 40000) && await ev(sens) !== latin, await ev(sens));
+    if (!TEL) { // sur téléphone, pas de Ctrl+Z
+    await ev(`document.getElementById('input').focus(),1`); await br.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'z', code: 'KeyZ', windowsVirtualKeyCode: 90, modifiers: 2, commands: ['undo'] }, s); await br.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'z', code: 'KeyZ', windowsVirtualKeyCode: 90, modifiers: 2 }, s); await sleep(400);
+    ck('Ctrl+Z : texte latin et mode latin revenus', await ev(sens) === latin && await ev(`document.getElementById('input').value`) === 'mott', await ev(`document.getElementById('input').value`)); ck('sa conversion aussi', await attendre(`/мотт/.test(document.getElementById('output').textContent)`)); }
     ck('aucune erreur', erreurs.length === 0, erreurs);
   } catch (x) { ko++; console.log('ARRÊT', String(x && x.stack || x).slice(0, 600)); }
   console.log('TOTAL : ' + ok + ' OK, ' + ko + ' échec(s)'); await c.close(); try { server.close(); } catch (e) { /* déjà arrêté */ } process.exit(ko ? 1 : 0);

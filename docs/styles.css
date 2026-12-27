@@ -319,22 +319,6 @@
     textarea#input::-webkit-scrollbar-thumb:hover,
     #output::-webkit-scrollbar-thumb:hover { background: var(--n-scroll3); background-clip: content-box; }
 
-    /* ---- Misal hint ---- */
-    .misal-hint {
-      margin-top: 10px;
-      border: 1px solid var(--n-line);
-      background: var(--n-surface2);
-      border-radius: 10px;
-      padding: 7px 12px;
-      cursor: pointer;
-      font: 600 13px 'Hanken Grotesk', sans-serif;
-      color: var(--n-text3);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: color .2s, border-color .2s;
-    }
-    .misal-hint:hover { color: var(--link); border-color: var(--accent-border); }
 
     /* ---- Result block ---- */
     .out-block {
@@ -524,7 +508,6 @@
     html.panel textarea#input { flex: 1 1 0; min-height: 96px; height: auto; max-height: none; overflow-y: auto; }
     html.panel .out-block { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
     html.panel #output { flex: 1 1 0; min-height: 80px; max-height: none; }
-    html.panel .misal-hint { align-self: flex-start; }
 
     /* ---- Alphabet latin : aide à la saisie (carte de saisie, repliée par défaut) ---- */
     .alpha-block { margin-top: 14px; border-top: 1px solid var(--n-line); padding-top: 10px; flex: none; }
@@ -657,9 +640,9 @@
     @keyframes btn-cache { to { color: transparent; } }
     @keyframes btn-tourne { to { transform: rotate(360deg); } }
     @keyframes btn-vient { from { opacity: 0; } }
-    .btn-copy:active, .misal-hint:active, .lang-btn:active, .info-btn:active { transform: scale(.96); }
+    .btn-copy:active, .lang-btn:active, .info-btn:active { transform: scale(.96); }
     @media (prefers-reduced-motion: reduce) {
-      .btn-primary:active:not(:disabled), .btn-secondary:active, .btn-copy:active, .misal-hint:active, .lang-btn:active, .info-btn:active { transform: none; }
+      .btn-primary:active:not(:disabled), .btn-secondary:active, .btn-copy:active, .lang-btn:active, .info-btn:active { transform: none; }
       .en-cours::before { animation-duration: 3s, .01s; }
     }
 

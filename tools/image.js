@@ -15,8 +15,17 @@
     effacer = nomEffacer; bouton();
     redire();
   }
-  // latin → cyrillique : la lecture d'image ne produit que du cyrillique, le bouton est retiré
-  function sens(dir) { $('imgRow').hidden = dir === 'lc'; if (dir === 'lc') fermer(); }
+  // Latin → cyrillique : les boutons restent ; l'image ne donnant que du cyrillique, le sens change quand le texte est lu (voir ecrire).
+  // Quand la personne passe elle-même au latin, l'image lue s'en va.
+  var sensVu = '', avant = null;
+  function sens(dir) { if (dir === 'lc' && sensVu === 'cl') fermer(); sensVu = dir; }
+
+  // Ctrl+Z après une lecture commencée côté latin : le texte latin revient, et son sens avec lui (Ctrl+Y : l'inverse)
+  function annuler(e) {
+    if (!avant || !e || !/^history/.test(e.inputType || '')) return;
+    var v = $('input').value;
+    if (v === avant.latin) window.CLS_APP.sens('lc'); else if (v === avant.lu) window.CLS_APP.sens('cl');
+  }
 
   // ---- le lecteur (7,6 Mo) n'est chargé qu'à la première image
   var pret = null;
@@ -122,6 +131,7 @@
     window.CLS_SERVEUR.convertir(brut, 'image').then(function (texte) {
       if (!encore()) return;
       ecriture = true;
+      if (sensVu === 'lc') avant = { latin: $('input').value, lu: texte };
       try { window.CLS_APP.ecrire(texte); } finally { ecriture = false; }
       dire('check');
     }, function (e) {
@@ -165,12 +175,13 @@
   $('imgFile').addEventListener('change', function () { if (this.files[0]) charger(this.files[0]); this.value = ''; });
   $('imgClose').addEventListener('click', croix);
   $('input').addEventListener('input', function () { if (!ecriture) { numero++; if (statut) dire(''); } });
+  $('input').addEventListener('input', annuler);
   document.addEventListener('paste', function (e) {
     var d = e.clipboardData, it = d && Array.prototype.find.call(d.items, function (i) { return i.type.indexOf('image/') === 0; });
-    if (!it || d.types.indexOf('text/plain') >= 0 || $('imgRow').hidden || $('accord').open) return; // du texte : collage normal
+    if (!it || d.types.indexOf('text/plain') >= 0 || $('accord').open) return; // du texte : collage normal
     e.preventDefault(); charger(it.getAsFile());
   });
-  var fichiers = function (e) { return e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types, 'Files') >= 0 && !$('imgRow').hidden && !$('accord').open; };
+  var fichiers = function (e) { return e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types, 'Files') >= 0 && !$('accord').open; };
   document.addEventListener('dragover', function (e) { if (!fichiers(e)) return; e.preventDefault(); document.body.classList.add('depot'); });
   document.addEventListener('dragleave', function (e) { if (!e.relatedTarget) document.body.classList.remove('depot'); });
   document.addEventListener('drop', function (e) {
