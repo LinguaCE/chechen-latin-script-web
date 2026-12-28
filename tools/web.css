@@ -552,3 +552,66 @@ body.web .sug-q button { min-height: 40px; font-size: 14px; }
   body.web .img-close { width: 52px; height: 52px; }
   .accord-choix { min-height: 52px; align-items: center; margin-top: 10px; }
 }
+
+/* ---- 3.1.1 : mêmes couleurs que l'extension (28/12/2026) ----
+   vert transparent = agir ; rouge transparent = effacer ; jaune pâle = ouvert ou choisi, jamais au simple survol ; bleu-vert = langues et informations */
+:root { --key-sp-top: #F3F8EF; --key-sp-bottom: #E3EEDA; --key-sp-border: #BBD0B1; --key-sp-edge: #A9C29E; }
+body.web .head-btn, body.web .swap-btn, body.web .misal-hint { background: var(--outil-bg); }
+body.web .misal-hint { border: 1px solid var(--accent-border); color: var(--link); }
+body.web .out-panel .btn-copy, body.web #kbCopy { color: var(--link); }
+body.web #btnClear:not(.undo) { background: var(--rouge-bg); }
+body.web #btnClear:not(.undo):focus-visible { background: var(--rouge-bg2); color: var(--rouge-fort); }
+body.web .alpha-toggle { border: 1px solid var(--accent-border); background: var(--outil-bg); color: var(--link); }
+@media (hover: hover) {
+  body.web .head-btn:hover, body.web .swap-btn:hover, body.web .misal-hint:hover, body.web .alpha-toggle:hover, body.web .share-chip:hover { background: var(--accent-tint2); color: var(--link); border-color: var(--accent-border); }
+  body.web #btnClear:not(.undo):hover { background: var(--rouge-bg2); color: var(--rouge-fort); border-color: var(--eugenia-red); }
+}
+body.web .alpha-toggle[aria-expanded="true"], body.web .out-panel #btnMore[aria-expanded="true"] { background: var(--chip-bg); }
+body.web .alpha-toggle .alpha-glyph { text-align: start; }
+body.web .alpha-toggle { padding-inline: 17px 14px; }
+body.web .alpha-act[data-act="back"] { justify-content: center; padding: 0; }
+body.web .alpha-key.sp { color: var(--link); }
+/* titres, texte et résultat : même ligne de départ, résultat dans la couleur du texte */
+body.web .card-head label.label-upper { background: transparent; border-radius: 0; color: var(--n-text3); padding-inline: 18px 0; }
+body.web textarea#input { border: 1.5px solid var(--n-contour); padding-inline: 16.5px; }
+body.web textarea#input:hover { border-color: var(--n-text3); }
+body.web textarea#input:focus { border-color: var(--brand); }
+body.web .out-panel { background: var(--accent-tint); padding-inline: 16.5px; }
+body.web .out-head .lat { color: var(--link); }
+body.web #output { color: var(--text-field); }
+/* soleil, lune et « automatique » en jaune doré */
+.theme-seg :is([data-theme-val="light"], [data-theme-val="dark"]) svg *, .theme-seg [data-theme-val="auto"] circle { stroke: var(--dore-trait); }
+.theme-seg [data-theme-val="light"] circle, .theme-seg [data-theme-val="dark"] path, .theme-seg [data-theme-val="auto"] path { fill: var(--dore); }
+.theme-seg [data-theme-val="auto"] circle { fill: var(--dore-vide); }/* bandeau : les montagnes du logo, pleines et transparentes, à la place des arcs de cercle ; sous-titre dans le même vert que le reste */
+body.web .subtitle { color: var(--link); }
+.hero-deco svg { position: absolute; bottom: 12px; fill: rgba(var(--cossack-rgb), .13); }
+.hero-deco svg path + path { fill: var(--deco-glow); }
+.hero-deco .m1 { width: 290px; height: 152px; right: -34px; }
+.hero-deco .m2 { width: 143px; height: 75px; left: calc(50% + 14px); }
+/* petit écran : plus basses, pour rester sous le bouton de langue et à côté du sous-titre */
+@media (max-width: 1040px) { .hero-deco .m1 { width: 180px; height: 94px; right: -12px; } }
+@media (max-width: 600px) { .hero-deco .m2 { display: none; } .hero-deco .m1 { width: 116px; height: 60px; right: -10px; } }
+/* touches simples et majuscules : blanc neutre, contour visible (le jaune est réservé à « ouvert ou choisi ») */
+:root { --key-bottom: #F5F8F2; --key-border: #D6DFCF; --key-edge: #C6D1BE; }
+body.web .alpha-shift { border-color: var(--key-border); }
+/* bas de page : ce qui agit est un bouton, comme dans « À propos » ; ce qui informe reste un lien */
+body.web .web-act { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 12px 0 0; }
+body.web .web-act .web-link, body.web .web-foot.web-act #btnReportProblem { display: inline-flex; align-items: center; min-height: 36px; margin: 0; padding: 0 14px; border: 1px solid var(--accent-border); border-radius: 999px; background: var(--outil-bg); font: 600 13px 'Hanken Grotesk', sans-serif; }
+body.web .web-foot.web-act #btnReportProblem { border-color: rgba(210,43,53,.45); background: var(--rouge-bg); }
+body.web .web-act .web-link[aria-expanded="true"] { background: var(--chip-bg); }
+@media (hover: hover) { body.web .web-act .web-link:not([aria-expanded="true"]):hover { background: var(--accent-tint2); text-decoration: none; } body.web .web-foot.web-act #btnReportProblem:hover { background: var(--rouge-bg2); color: var(--rouge-fort); } }
+@media (pointer: coarse) { body.web .web-act .web-link, body.web .web-foot.web-act #btnReportProblem { min-height: 44px; } }
+@media (max-width: 480px) { @supports (zoom: 1) { body.web .web-act .web-link, body.web .web-foot.web-act #btnReportProblem { min-height: 52px; font-size: 15px; } } }/* derniers boutons à fond blanc : même règle que les autres, un contour coloré a un fond transparent de la même couleur */
+:root { --outil-bg2: rgba(94, 147, 40, .15); }
+:root[data-theme="dark"] { --outil-bg2: rgba(139, 190, 90, .15); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --outil-bg2: rgba(139, 190, 90, .15); } }
+body.web .out-panel #btnCopy:not(.failed) { background: var(--outil-bg2); box-shadow: none; }
+body.web .out-panel #btnMore:not([aria-expanded="true"]) { background: var(--outil-bg2); }
+body.web #kbCopy:not(.failed), body.web .kb-btn, body.web #srvBtn, body.web #aNon { background: linear-gradient(var(--outil-bg), var(--outil-bg)), var(--n-surface); color: var(--link); }
+body.web .img-close { background: linear-gradient(var(--rouge-bg), var(--rouge-bg)), var(--n-surface); }
+body.web .img-close.retour, body.web .img-box.retiree .img-close { background: linear-gradient(var(--outil-bg), var(--outil-bg)), var(--n-surface); }
+body.web .lang-btn { background: linear-gradient(var(--info-bg), var(--info-bg)), var(--n-surface); }
+body.web .lang-btn:hover, body.web .lang-btn[aria-expanded="true"] { background: linear-gradient(var(--info-bg2), var(--info-bg2)), var(--n-surface); }
+@media (hover: hover) {
+  body.web .out-panel #btnCopy:not(.failed):hover, body.web .out-panel #btnMore:not([aria-expanded="true"]):hover, body.web #kbCopy:not(.failed):hover, body.web .kb-btn:hover, body.web #srvBtn:hover, body.web #aNon:hover { background: var(--accent-tint2); color: var(--link); }
+}

@@ -19,19 +19,19 @@
       --accent: var(--olive-green);
       --accent-strong: #4A6618;
       --accent-deep: #3F5715;
-      --accent-tint: #EAF1E3;
+      --accent-tint: #EAF1E3; --accent-tint2: #D8E6CD; --outil-bg: rgba(94,147,40,.09); --dore: #F5C531; --dore-trait: #A87200; --dore-vide: #FFFFFF;
       --accent-border: #C3D6BB;
       --pill-soft: rgba(255,255,255,.75);   /* fond des boutons « Copier » en forme de pastille (champ latin, résultat cyrillique) */
       --chip-bg: var(--sulphur-yellow);   /* états « sélectionné / actif » */
       --soft-icon: #7F8F5A;
-      --info: #1F5F7A; --info-bg: rgba(31,95,122,.08); --info-bg2: rgba(31,95,122,.16); --info-bd: rgba(31,95,122,.35);   /* bleu-vert de LinguaCE : langues et information, jamais une action */
+      --regl-bg: rgba(42,122,53,.10); --regl-bg2: rgba(42,122,53,.18); --regl-bd: rgba(42,122,53,.38); --info: #1F5F7A; --info-bg: rgba(31,95,122,.08); --info-bg2: rgba(31,95,122,.16); --info-bd: rgba(31,95,122,.35);   /* bleu-vert de LinguaCE : langues et information, jamais une action */
       --key-sp-bg: #F2F7DF;
       --key-sp-border: #D6E2B0;
       --flag-red: var(--eugenia-red);
-      --red-text: #D22B35; --red-tint: rgba(210,43,53,.04);   /* texte rouge et son fond au survol (contraste >= 4,5) */
+      --red-text: #D22B35; --red-tint: rgba(210,43,53,.04); --rouge-bg: rgba(210,43,53,.07); --rouge-bg2: rgba(210,43,53,.14); --rouge-fort: #B3222B;   /* texte rouge et son fond au survol (contraste >= 4,5) */
       /* neutres (mode clair) */
       --n-page: #F8FAF0; --n-surface: #FFFFFF; --n-surface2: #FBFCF6;
-      --n-line: #E4EAD9; --n-line2: #D5DEC9;
+      --n-line: #E4EAD9; --n-line2: #D5DEC9; --n-contour: #8A9A82;
       --n-text: #16261B; --n-text-strong: #16261B; --n-text2: #3E5245; --n-text3: #5F7266; --n-placeholder: #8E9C90;
       --n-scroll: #C3CDB8; --n-scroll2: #D1DAC7; --n-scroll3: #B5C1A9; --n-track: #CFD8C6;
       --n-expand-bg: #EEF3E6; --n-expand-border: #DCE5D0;
@@ -43,36 +43,36 @@
        data-theme="dark" force le sombre, data-theme="light" force le clair, sans attribut : suit le réglage du système. */
     :root[data-theme="dark"] {
       --pill-soft: rgba(255,255,255,.06);
-      --red-text: #FF8B8B; --red-tint: rgba(255,139,139,.14);
+      --red-text: #FF8B8B; --red-tint: rgba(255,139,139,.14); --rouge-bg: rgba(255,139,139,.10); --rouge-bg2: rgba(255,139,139,.20); --rouge-fort: #FF8B8B;
       --banner-bg: #2A3322;
       --brand: #4BA85A; --link: #86D092; --brand-deep: #B0E3B8;
-      --accent: #B9D67C; --accent-strong: #CFE6A3; --accent-deep: #DCEBB8; --accent-tint: #2F3A24; --accent-border: #4D5E36;
+      --accent: #B9D67C; --accent-strong: #CFE6A3; --accent-deep: #DCEBB8; --accent-tint: #2F3A24; --accent-tint2: #3D4C2F; --outil-bg: rgba(139,190,90,.09); --dore: #F5C531; --dore-trait: #F5C531; --dore-vide: transparent; --accent-border: #4D5E36;
       --chip-bg: #4B4C1F; --soft-icon: #9DB071; --key-sp-bg: #2B3622; --key-sp-border: #465B33;
       --n-page: #14170F; --n-surface: #1F231A; --n-surface2: #191C14;
-      --n-line: #2E3426; --n-line2: #3A4230;
+      --n-line: #2E3426; --n-line2: #3A4230; --n-contour: #7C8468;
       --n-text: #ECEADC; --n-text-strong: #F5F4E6; --n-text2: #CFCDBB; --n-text3: #A5A793; --n-placeholder: #7E816D;
       --n-scroll: #4A5240; --n-scroll2: #3F4636; --n-scroll3: #5A634C; --n-track: #444B39;
       --n-expand-bg: #252A1E; --n-expand-border: #343B2A;
       --n-glass: rgba(38,43,31,.88); --n-glass-border: rgba(255,255,255,.12);
-      --info: #62B7C4; --info-bg: rgba(98,183,196,.08); --info-bg2: rgba(98,183,196,.18); --info-bd: rgba(98,183,196,.3);
+      --regl-bg: rgba(134,208,146,.10); --regl-bg2: rgba(134,208,146,.20); --regl-bd: rgba(134,208,146,.34); --info: #62B7C4; --info-bg: rgba(98,183,196,.08); --info-bg2: rgba(98,183,196,.18); --info-bd: rgba(98,183,196,.3);
       --logo-g: #62CC5C; --logo-t: #62B7C4; --logo-disc: transparent; --logo-r1: #62CC5C; --logo-r2: #B19C64; --logo-r3: #FF6B6B;
       color-scheme: dark;
     }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
       --pill-soft: rgba(255,255,255,.06);
-      --red-text: #FF8B8B; --red-tint: rgba(255,139,139,.14);
+      --red-text: #FF8B8B; --red-tint: rgba(255,139,139,.14); --rouge-bg: rgba(255,139,139,.10); --rouge-bg2: rgba(255,139,139,.20); --rouge-fort: #FF8B8B;
       --banner-bg: #2A3322;
       --brand: #4BA85A; --link: #86D092; --brand-deep: #B0E3B8;
-      --accent: #B9D67C; --accent-strong: #CFE6A3; --accent-deep: #DCEBB8; --accent-tint: #2F3A24; --accent-border: #4D5E36;
+      --accent: #B9D67C; --accent-strong: #CFE6A3; --accent-deep: #DCEBB8; --accent-tint: #2F3A24; --accent-tint2: #3D4C2F; --outil-bg: rgba(139,190,90,.09); --dore: #F5C531; --dore-trait: #F5C531; --dore-vide: transparent; --accent-border: #4D5E36;
       --chip-bg: #4B4C1F; --soft-icon: #9DB071; --key-sp-bg: #2B3622; --key-sp-border: #465B33;
       --n-page: #14170F; --n-surface: #1F231A; --n-surface2: #191C14;
-      --n-line: #2E3426; --n-line2: #3A4230;
+      --n-line: #2E3426; --n-line2: #3A4230; --n-contour: #7C8468;
       --n-text: #ECEADC; --n-text-strong: #F5F4E6; --n-text2: #CFCDBB; --n-text3: #A5A793; --n-placeholder: #7E816D;
       --n-scroll: #4A5240; --n-scroll2: #3F4636; --n-scroll3: #5A634C; --n-track: #444B39;
       --n-expand-bg: #252A1E; --n-expand-border: #343B2A;
       --n-glass: rgba(38,43,31,.88); --n-glass-border: rgba(255,255,255,.12);
-      --info: #62B7C4; --info-bg: rgba(98,183,196,.08); --info-bg2: rgba(98,183,196,.18); --info-bd: rgba(98,183,196,.3);
+      --regl-bg: rgba(134,208,146,.10); --regl-bg2: rgba(134,208,146,.20); --regl-bd: rgba(134,208,146,.34); --info: #62B7C4; --info-bg: rgba(98,183,196,.08); --info-bg2: rgba(98,183,196,.18); --info-bd: rgba(98,183,196,.3);
       --logo-g: #62CC5C; --logo-t: #62B7C4; --logo-disc: transparent; --logo-r1: #62CC5C; --logo-r2: #B19C64; --logo-r3: #FF6B6B;
       color-scheme: dark;
       }
@@ -174,8 +174,8 @@
     .theme-wrap { position: relative; flex: none; }
     .theme-btn {
       width: 26px; height: 26px; padding: 0; border-radius: 50%;
-      border: 1px solid var(--n-glass-border); background: var(--n-glass);
-      color: var(--n-text2); cursor: pointer;
+      border: 1px solid var(--regl-bd); background: var(--regl-bg); /* réglage : vert (les langues et « i » : bleu-vert) */
+      color: var(--link); cursor: pointer;
       display: flex; align-items: center; justify-content: center;
       box-shadow: 0 1px 3px rgba(0,0,0,.08);
       transition: background .2s, color .2s, border-color .2s;
@@ -184,11 +184,16 @@
     /* zone de clic élargie sans changer l'apparence (comme le bouton « i ») */
     .theme-btn { position: relative; }
     .theme-btn::after { content: ""; position: absolute; inset: -3px; }
-    .theme-btn:hover, .theme-btn[aria-expanded="true"] { color: var(--link); border-color: var(--accent-border); background: var(--accent-tint); }
+    .theme-btn:hover { background: var(--regl-bg2); border-color: var(--link); }
+    .theme-btn[aria-expanded="true"] { background: var(--chip-bg); border-color: var(--link); } /* ouvert : jaune pâle, comme le choix dans sa liste */
     .theme-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
     .theme-menu { min-width: 170px; }
     .theme-item svg.ti { width: 16px; height: 16px; flex: none; color: var(--n-text2); }
     .theme-item[aria-checked="true"] svg.ti { color: var(--brand-deep); }
+    /* soleil, lune et « automatique » en jaune doré (28/12) : seulement ces trois icônes */
+    .ti-soleil *, .ti-lune *, .ti-auto circle { stroke: var(--dore-trait); }
+    .ti-soleil circle, .ti-lune path, .ti-auto path { fill: var(--dore); }
+    .ti-auto circle { fill: var(--dore-vide); }
     html.panel .foot-row { order: 6; }
     .banner img {
       width: 46px;
@@ -228,7 +233,7 @@
     /* zone de clic élargie (32 px) sans changer l'apparence du bouton */
     .info-btn::after { content: ""; position: absolute; inset: -3px; }
     .info-btn:hover { background: var(--info-bg2); }
-    .info-btn.active { background: var(--chip-bg); color: var(--link); border-color: var(--accent-border); }
+    .info-btn.active { background: var(--info-bg2); border-color: var(--info); } /* ouvert : bleu-vert, comme le bouton des langues */
 
     /* ---- Description block ---- */
     .desc-block {
@@ -374,17 +379,17 @@
     .about-meta > div { display: flex; align-items: baseline; gap: 10px; }
     .about-meta dt { margin: 0; flex: 0 0 74px; font: 600 13px 'Hanken Grotesk', sans-serif; color: var(--n-text3); }
     .about-meta dd { margin: 0; min-width: 0; overflow-wrap: anywhere; font: 500 12.5px 'Noto Sans', sans-serif; color: var(--n-text); }
-    .about-meta a { color: var(--link); text-decoration: none; }
+    .about-meta a { color: var(--info); text-decoration: none; } /* informations : bleu-vert ; les boutons du bas, qui agissent, restent verts */
     .about-meta a:hover { text-decoration: underline; }
-    .about-meta a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 3px; }
+    .about-meta a:focus-visible { outline: 2px solid var(--info); outline-offset: 2px; border-radius: 3px; }
     /* Pages de LinguaCE : une ligne d'icônes */
     .about-meta > .social-line { align-items: center; }
     .about-meta .social-row { display: flex; flex-wrap: wrap; gap: 4px; margin-inline-start: -6px; }
     [dir="rtl"] .about-meta .social-row { margin-inline: 0 -6px; }
-    .social-link { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 9px; color: var(--link); transition: background .15s; }
-    .social-link:hover { background: var(--chip-bg); }
+    .social-link { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 9px; color: var(--info); transition: background .15s; }
+    .social-link:hover { background: var(--info-bg2); }
     .social-link.social-noir, .about-meta a.social-noir { color: var(--n-text); }
-    .social-link:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+    .social-link:focus-visible { outline: 2px solid var(--info); outline-offset: 1px; }
     .social-ico { width: 17px; height: 17px; display: block; }
     .report-link {
       margin-top: 12px; border: 1px solid var(--n-line); background: var(--n-page); border-radius: 10px; padding: 7px 12px;
@@ -467,7 +472,7 @@
     /* Langues : tout le bloc est en bleu-vert, comme sur linguace.org (choix de l'utilisateur, 27/12/2026) ; le jaune reste pour les autres choix */
     #langMenu .lang-item[aria-checked="true"] { background: var(--info-bg2); color: var(--info); }
     #langMenu .lang-item[aria-checked="true"] .lang-code, #langMenu .lang-item .lang-check { color: var(--info); }
-    #langMenu .lang-item:focus-visible, .lang-btn:focus-visible { outline-color: var(--info); }
+    #langMenu .lang-item:focus-visible, .lang-btn:focus-visible, .info-btn:focus-visible { outline-color: var(--info); }
     .lang-item .lang-name { flex: 1; }
     .lang-item .lang-code { font-size: 12px; letter-spacing: .08em; color: var(--n-text3); }
     .lang-item .lang-check { width: 16px; height: 16px; flex: none; color: var(--brand); opacity: 0; }
@@ -616,23 +621,23 @@
 
     /* ---- Action buttons ---- */
     .actions { display: flex; gap: 12px; margin-top: 16px; }
-    /* Style contour (choix de l'utilisateur, 27/12/2026) : trait et texte verts ; plus large et plus marqué que « Réinitialiser », qui reste gris */
+    /* Style contour (choix de l'utilisateur, 27/12/2026) : trait et texte verts, fond vert léger en permanence (28/12) ; plus large et plus marqué que « Réinitialiser », qui reste gris */
     .btn-primary {
       flex: 1.7; border: 1.5px solid var(--brand); border-radius: 14px; padding: 14px;
-      background: var(--n-surface); color: var(--link); font: 700 15px 'Hanken Grotesk', sans-serif; cursor: pointer;
+      background: var(--accent-tint); color: var(--link); font: 700 15px 'Hanken Grotesk', sans-serif; cursor: pointer;
       position: relative; box-shadow: 0 2px 4px rgba(0,0,0,.08); transition: transform .2s, background .2s, border-color .2s, box-shadow .2s;
     }
-    .btn-primary:hover:not(:disabled) { background: var(--accent-tint); }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-tint2); }
     .btn-primary:disabled { opacity: .45; cursor: not-allowed; filter: grayscale(.4); }
     .btn-primary:disabled:hover { filter: grayscale(.4); }
     .btn-secondary {
-      flex: 1; border: 1px solid var(--n-line2); border-radius: 14px; padding: 14px;
+      flex: 1; border: 1.5px solid var(--n-contour); border-radius: 14px; padding: 14px;
       background: var(--n-surface); color: var(--n-text2); font: 600 15px 'Hanken Grotesk', sans-serif; cursor: pointer;
       position: relative; box-shadow: 0 2px 4px rgba(0,0,0,.08); transition: transform .2s, background .2s, border-color .2s, box-shadow .2s;
     }
     .btn-secondary:hover { background: var(--n-surface2); }
     /* Appui : le bouton s'enfonce tout de suite et remonte doucement (un clic très bref se voit aussi) */
-    .btn-primary:active:not(:disabled) { transform: translateY(3px) scale(.97); background: var(--accent-tint); border-color: var(--link); box-shadow: inset 0 2px 5px rgba(0,0,0,.2); transition-duration: .04s; }
+    .btn-primary:active:not(:disabled) { transform: translateY(3px) scale(.97); background: var(--accent-tint2); border-color: var(--link); box-shadow: inset 0 2px 5px rgba(0,0,0,.2); transition-duration: .04s; }
     .btn-secondary:active { transform: translateY(3px) scale(.97); background: var(--accent-tint); border-color: var(--brand); box-shadow: inset 0 2px 4px rgba(0,0,0,.14); transition-duration: .04s; }
     /* Suite du clic (popup.js) : anneau si le travail dure plus de 0,4 s, croix si la page n'a pas pu répondre ; rien quand tout va bien, la page elle-même change.
        Le signe prend la place du mot, au centre : à côté, il toucherait le texte dans les langues aux mots longs. */
@@ -1336,4 +1341,67 @@ body.web .sug-q button { min-height: 40px; font-size: 14px; }
   body.web .sug-m { height: 52px; }
   body.web .img-close { width: 52px; height: 52px; }
   .accord-choix { min-height: 52px; align-items: center; margin-top: 10px; }
+}
+
+/* ---- 3.1.1 : mêmes couleurs que l'extension (28/12/2026) ----
+   vert transparent = agir ; rouge transparent = effacer ; jaune pâle = ouvert ou choisi, jamais au simple survol ; bleu-vert = langues et informations */
+:root { --key-sp-top: #F3F8EF; --key-sp-bottom: #E3EEDA; --key-sp-border: #BBD0B1; --key-sp-edge: #A9C29E; }
+body.web .head-btn, body.web .swap-btn, body.web .misal-hint { background: var(--outil-bg); }
+body.web .misal-hint { border: 1px solid var(--accent-border); color: var(--link); }
+body.web .out-panel .btn-copy, body.web #kbCopy { color: var(--link); }
+body.web #btnClear:not(.undo) { background: var(--rouge-bg); }
+body.web #btnClear:not(.undo):focus-visible { background: var(--rouge-bg2); color: var(--rouge-fort); }
+body.web .alpha-toggle { border: 1px solid var(--accent-border); background: var(--outil-bg); color: var(--link); }
+@media (hover: hover) {
+  body.web .head-btn:hover, body.web .swap-btn:hover, body.web .misal-hint:hover, body.web .alpha-toggle:hover, body.web .share-chip:hover { background: var(--accent-tint2); color: var(--link); border-color: var(--accent-border); }
+  body.web #btnClear:not(.undo):hover { background: var(--rouge-bg2); color: var(--rouge-fort); border-color: var(--eugenia-red); }
+}
+body.web .alpha-toggle[aria-expanded="true"], body.web .out-panel #btnMore[aria-expanded="true"] { background: var(--chip-bg); }
+body.web .alpha-toggle .alpha-glyph { text-align: start; }
+body.web .alpha-toggle { padding-inline: 17px 14px; }
+body.web .alpha-act[data-act="back"] { justify-content: center; padding: 0; }
+body.web .alpha-key.sp { color: var(--link); }
+/* titres, texte et résultat : même ligne de départ, résultat dans la couleur du texte */
+body.web .card-head label.label-upper { background: transparent; border-radius: 0; color: var(--n-text3); padding-inline: 18px 0; }
+body.web textarea#input { border: 1.5px solid var(--n-contour); padding-inline: 16.5px; }
+body.web textarea#input:hover { border-color: var(--n-text3); }
+body.web textarea#input:focus { border-color: var(--brand); }
+body.web .out-panel { background: var(--accent-tint); padding-inline: 16.5px; }
+body.web .out-head .lat { color: var(--link); }
+body.web #output { color: var(--text-field); }
+/* soleil, lune et « automatique » en jaune doré */
+.theme-seg :is([data-theme-val="light"], [data-theme-val="dark"]) svg *, .theme-seg [data-theme-val="auto"] circle { stroke: var(--dore-trait); }
+.theme-seg [data-theme-val="light"] circle, .theme-seg [data-theme-val="dark"] path, .theme-seg [data-theme-val="auto"] path { fill: var(--dore); }
+.theme-seg [data-theme-val="auto"] circle { fill: var(--dore-vide); }/* bandeau : les montagnes du logo, pleines et transparentes, à la place des arcs de cercle ; sous-titre dans le même vert que le reste */
+body.web .subtitle { color: var(--link); }
+.hero-deco svg { position: absolute; bottom: 12px; fill: rgba(var(--cossack-rgb), .13); }
+.hero-deco svg path + path { fill: var(--deco-glow); }
+.hero-deco .m1 { width: 290px; height: 152px; right: -34px; }
+.hero-deco .m2 { width: 143px; height: 75px; left: calc(50% + 14px); }
+/* petit écran : plus basses, pour rester sous le bouton de langue et à côté du sous-titre */
+@media (max-width: 1040px) { .hero-deco .m1 { width: 180px; height: 94px; right: -12px; } }
+@media (max-width: 600px) { .hero-deco .m2 { display: none; } .hero-deco .m1 { width: 116px; height: 60px; right: -10px; } }
+/* touches simples et majuscules : blanc neutre, contour visible (le jaune est réservé à « ouvert ou choisi ») */
+:root { --key-bottom: #F5F8F2; --key-border: #D6DFCF; --key-edge: #C6D1BE; }
+body.web .alpha-shift { border-color: var(--key-border); }
+/* bas de page : ce qui agit est un bouton, comme dans « À propos » ; ce qui informe reste un lien */
+body.web .web-act { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 12px 0 0; }
+body.web .web-act .web-link, body.web .web-foot.web-act #btnReportProblem { display: inline-flex; align-items: center; min-height: 36px; margin: 0; padding: 0 14px; border: 1px solid var(--accent-border); border-radius: 999px; background: var(--outil-bg); font: 600 13px 'Hanken Grotesk', sans-serif; }
+body.web .web-foot.web-act #btnReportProblem { border-color: rgba(210,43,53,.45); background: var(--rouge-bg); }
+body.web .web-act .web-link[aria-expanded="true"] { background: var(--chip-bg); }
+@media (hover: hover) { body.web .web-act .web-link:not([aria-expanded="true"]):hover { background: var(--accent-tint2); text-decoration: none; } body.web .web-foot.web-act #btnReportProblem:hover { background: var(--rouge-bg2); color: var(--rouge-fort); } }
+@media (pointer: coarse) { body.web .web-act .web-link, body.web .web-foot.web-act #btnReportProblem { min-height: 44px; } }
+@media (max-width: 480px) { @supports (zoom: 1) { body.web .web-act .web-link, body.web .web-foot.web-act #btnReportProblem { min-height: 52px; font-size: 15px; } } }/* derniers boutons à fond blanc : même règle que les autres, un contour coloré a un fond transparent de la même couleur */
+:root { --outil-bg2: rgba(94, 147, 40, .15); }
+:root[data-theme="dark"] { --outil-bg2: rgba(139, 190, 90, .15); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --outil-bg2: rgba(139, 190, 90, .15); } }
+body.web .out-panel #btnCopy:not(.failed) { background: var(--outil-bg2); box-shadow: none; }
+body.web .out-panel #btnMore:not([aria-expanded="true"]) { background: var(--outil-bg2); }
+body.web #kbCopy:not(.failed), body.web .kb-btn, body.web #srvBtn, body.web #aNon { background: linear-gradient(var(--outil-bg), var(--outil-bg)), var(--n-surface); color: var(--link); }
+body.web .img-close { background: linear-gradient(var(--rouge-bg), var(--rouge-bg)), var(--n-surface); }
+body.web .img-close.retour, body.web .img-box.retiree .img-close { background: linear-gradient(var(--outil-bg), var(--outil-bg)), var(--n-surface); }
+body.web .lang-btn { background: linear-gradient(var(--info-bg), var(--info-bg)), var(--n-surface); }
+body.web .lang-btn:hover, body.web .lang-btn[aria-expanded="true"] { background: linear-gradient(var(--info-bg2), var(--info-bg2)), var(--n-surface); }
+@media (hover: hover) {
+  body.web .out-panel #btnCopy:not(.failed):hover, body.web .out-panel #btnMore:not([aria-expanded="true"]):hover, body.web #kbCopy:not(.failed):hover, body.web .kb-btn:hover, body.web #srvBtn:hover, body.web #aNon:hover { background: var(--accent-tint2); color: var(--link); }
 }

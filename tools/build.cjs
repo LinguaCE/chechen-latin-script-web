@@ -17,7 +17,7 @@ const vm = require('vm');
 const ROOT = path.resolve(__dirname, '..');
 // CLS_OUT : dossier de sortie alternatif (aperçus) ; par défaut docs/ (le site publié)
 const DOCS = process.env.CLS_OUT ? path.resolve(process.env.CLS_OUT) : path.join(ROOT, 'docs');
-const EXT = process.argv[2] || path.join(ROOT, '..', 'extension-3.1.0');
+const EXT = process.argv[2] || path.join(ROOT, '..', 'extension-3.1.1');
 const TOOLS = __dirname;
 
 const read = (p) => fs.readFileSync(p, 'utf8').replace(/^\uFEFF/, '');
