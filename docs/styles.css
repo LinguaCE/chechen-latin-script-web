@@ -78,6 +78,71 @@
       }
     }
 
+    /* ---- Passage clair / sombre : ce sont les variables de couleur elles-mêmes qui évoluent, sur :root seulement ; fonds, textes, bordures,
+       ombres et dégradés suivent ensemble. Classes posées par popup.js : theme-pret une fois la fenêtre ouverte (donc rien à l'ouverture),
+       theme-doux le temps d'un changement. ---- */
+    @property --pill-soft { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --red-text { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --red-tint { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --rouge-bg { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --rouge-bg2 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --rouge-fort { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --banner-bg { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --brand { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --link { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --brand-deep { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --accent { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --accent-strong { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --accent-deep { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --accent-tint { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --accent-tint2 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --outil-bg { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --dore { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --dore-trait { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --dore-vide { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --accent-border { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --chip-bg { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --soft-icon { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --key-sp-bg { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --key-sp-border { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --n-page { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --n-surface { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --n-surface2 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --n-line { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --n-line2 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --n-contour { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --n-text { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --n-text-strong { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --n-text2 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --n-text3 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --n-placeholder { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --n-scroll { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --n-scroll2 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --n-scroll3 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --n-track { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --n-expand-bg { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --n-expand-border { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --n-glass { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --n-glass-border { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --regl-bg { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --regl-bg2 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --regl-bd { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --info { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --info-bg { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --info-bg2 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --info-bd { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --logo-g { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --logo-t { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --logo-disc { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --logo-r1 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --logo-r2 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @property --logo-r3 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+    @media (prefers-reduced-motion: no-preference) {
+      :root.theme-pret { transition-property: --pill-soft, --red-text, --red-tint, --rouge-bg, --rouge-bg2, --rouge-fort, --banner-bg, --brand, --link, --brand-deep, --accent, --accent-strong, --accent-deep, --accent-tint, --accent-tint2, --outil-bg, --dore, --dore-trait, --dore-vide, --accent-border, --chip-bg, --soft-icon, --key-sp-bg, --key-sp-border, --n-page, --n-surface, --n-surface2, --n-line, --n-line2, --n-contour, --n-text, --n-text-strong, --n-text2, --n-text3, --n-placeholder, --n-scroll, --n-scroll2, --n-scroll3, --n-track, --n-expand-bg, --n-expand-border, --n-glass, --n-glass-border, --regl-bg, --regl-bg2, --regl-bd, --info, --info-bg, --info-bg2, --info-bd, --logo-g, --logo-t, --logo-disc, --logo-r1, --logo-r2, --logo-r3; transition-duration: .35s; transition-timing-function: cubic-bezier(.4, 0, .2, 1); }
+    }
+    /* les éléments qui adoucissent déjà leur propre couleur (survol) la suivraient en retard : pendant ce temps, ils ne gardent que leurs mouvements */
+    :root.theme-doux *, :root.theme-doux *::before, :root.theme-doux *::after { transition-property: transform, opacity !important; }
+
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; }
 
@@ -1261,8 +1326,6 @@ body.web #btnClear:not(.undo):focus-visible { color: var(--red-text); border-col
 body.web .web-foot #btnReportProblem { color: var(--red-text); border-radius: 10px; padding-inline: 6px; margin-inline: -6px; }
 body.web .web-foot #btnReportProblem::before { content: '⚑'; margin-inline-end: 5px; color: var(--red-text); }
 body.web .web-foot #btnReportProblem:hover, body.web .web-foot #btnReportProblem:focus-visible { background: var(--red-tint); text-decoration: none; }
-:root[data-theme="dark"] body.web .web-foot #btnReportProblem { color: #FF8B8B; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.web .web-foot #btnReportProblem { color: #FF8B8B; } }
 /* Copie refusée : croix rouge */
 body.web .failed { color: var(--red-text) !important; border-color: var(--eugenia-red); }
 body.web .failed .cp-ico .cp-a { opacity: 0 !important; }
@@ -1272,13 +1335,9 @@ body.web .out-panel #btnCopy.failed, body.web .share-chip.failed { background: v
 /* « Signaler » du menu à trois points : rouge, fond au survol */
 body.web #btnReport { color: var(--red-text); }
 body.web #btnReport:hover, body.web #btnReport:focus-visible { color: var(--red-text); background: var(--red-tint); }
-:root[data-theme="dark"] body.web #btnReport, :root[data-theme="dark"] body.web #btnReport:hover { color: #FF8B8B; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.web #btnReport, :root:not([data-theme="light"]) body.web #btnReport:hover { color: #FF8B8B; } }
 /* Corbeille : icône et mot rouges ; le fond reste réservé au survol */
 body.web #btnClear:not(.undo) { color: var(--red-text); border-color: rgba(210,43,53,.45); }
 body.web #btnClear:not(.undo):hover, body.web #btnClear:not(.undo):focus-visible { border-color: #D22B35; }
-:root[data-theme="dark"] body.web #btnClear:not(.undo) { color: #FF8B8B; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.web #btnClear:not(.undo) { color: #FF8B8B; } }
 /* Pied de page sur téléphone : lignes resserrées, sans points de séparation isolés */
 @media (max-width: 520px) {
   body.web .web-foot { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 14px; row-gap: 0; }
@@ -1405,3 +1464,36 @@ body.web .lang-btn:hover, body.web .lang-btn[aria-expanded="true"] { background:
 @media (hover: hover) {
   body.web .out-panel #btnCopy:not(.failed):hover, body.web .out-panel #btnMore:not([aria-expanded="true"]):hover, body.web #kbCopy:not(.failed):hover, body.web .kb-btn:hover, body.web #srvBtn:hover, body.web #aNon:hover { background: var(--accent-tint2); color: var(--link); }
 }
+/* passage clair / sombre : les variables propres au site, avec celles de popup.htm */
+@property --page-bg { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --surface { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --surface-field { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --text { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --text-field { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --text-soft { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --text-subtitle { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --placeholder { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --border-card { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --border-field { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --border-field-hover { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --border-dash { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --result-bg-top { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --result-bg-bottom { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --toggle-bg { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --key-top { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --key-bottom { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --key-border { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --key-edge { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --key-sp-top { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --key-sp-bottom { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --key-sp-edge { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --key-hover-border { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --shadow-rgb { syntax: "<number>#"; inherits: true; initial-value: 0, 0, 0; }
+@property --banner-glow { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --deco-glow { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --btn-soft { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --note-bg { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --inset-hi { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --stripe-white { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --outil-bg2 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@media (prefers-reduced-motion: no-preference) { :root.theme-pret { transition-property: --pill-soft, --red-text, --red-tint, --rouge-bg, --rouge-bg2, --rouge-fort, --banner-bg, --brand, --link, --brand-deep, --accent, --accent-strong, --accent-deep, --accent-tint, --accent-tint2, --outil-bg, --dore, --dore-trait, --dore-vide, --accent-border, --chip-bg, --soft-icon, --key-sp-bg, --key-sp-border, --n-page, --n-surface, --n-surface2, --n-line, --n-line2, --n-contour, --n-text, --n-text-strong, --n-text2, --n-text3, --n-placeholder, --n-scroll, --n-scroll2, --n-scroll3, --n-track, --n-expand-bg, --n-expand-border, --n-glass, --n-glass-border, --regl-bg, --regl-bg2, --regl-bd, --info, --info-bg, --info-bg2, --info-bd, --logo-g, --logo-t, --logo-disc, --logo-r1, --logo-r2, --logo-r3, --page-bg, --surface, --surface-field, --text, --text-field, --text-soft, --text-subtitle, --placeholder, --border-card, --border-field, --border-field-hover, --border-dash, --result-bg-top, --result-bg-bottom, --toggle-bg, --key-top, --key-bottom, --key-border, --key-edge, --key-sp-top, --key-sp-bottom, --key-sp-edge, --key-hover-border, --shadow-rgb, --banner-glow, --deco-glow, --btn-soft, --note-bg, --inset-hi, --stripe-white, --outil-bg2; } }

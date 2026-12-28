@@ -93,8 +93,17 @@
 
   function effectiveDark() { return state.theme === 'dark' || (state.theme === 'auto' && !!(darkQuery && darkQuery.matches)); }
 
-  function applyTheme(mode) {
+  // Changement pendant que la page est ouverte : les couleurs évoluent en 350 ms (feuille de style, theme-pret) ; direct avec « réduire les animations ».
+  var themeDouxT = 0;
+  function themeDoux() {
+    if (!motionOK()) return;
+    document.documentElement.classList.add('theme-doux');
+    clearTimeout(themeDouxT);
+    themeDouxT = setTimeout(function () { document.documentElement.classList.remove('theme-doux'); }, 450);
+  }
+  function applyTheme(mode, doux) {
     var m = (mode === 'light' || mode === 'dark') ? mode : 'auto';
+    if (doux && m !== state.theme) themeDoux();
     state.theme = m;
     if (m === 'auto') document.documentElement.removeAttribute('data-theme');
     else document.documentElement.setAttribute('data-theme', m);
@@ -125,7 +134,7 @@
     if (!el.themeSeg) return;
     el.themeSeg.addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('[data-theme-val]') : null;
-      if (b) applyTheme(b.getAttribute('data-theme-val'));
+      if (b) applyTheme(b.getAttribute('data-theme-val'), true);
     });
     el.themeSeg.addEventListener('keydown', function (e) {
       var i = THEME_ORDER.indexOf(state.theme);
@@ -135,12 +144,12 @@
       else if (e.key === 'End') i = 2;
       else return;
       e.preventDefault();
-      applyTheme(THEME_ORDER[i]);
+      applyTheme(THEME_ORDER[i], true);
       var nb = el.themeSeg.querySelector('[data-theme-val="' + THEME_ORDER[i] + '"]');
       if (nb) nb.focus();
     });
     // le système change de mode pendant que le site est ouvert : en « automatique », la couleur de la barre du navigateur suit
-    if (darkQuery && darkQuery.addEventListener) darkQuery.addEventListener('change', function () { if (state.theme === 'auto') applyTheme('auto'); });
+    if (darkQuery && darkQuery.addEventListener) darkQuery.addEventListener('change', function () { if (state.theme === 'auto') { themeDoux(); applyTheme('auto'); } });
   }
 
   function applyLanguage(code) {
@@ -1259,6 +1268,8 @@
     initServer();
     initThemeSeg();
     applyTheme(lsGet(THEME_CACHE_KEY));
+  // le bon mode est en place : les changements suivants se feront en douceur
+  requestAnimationFrame(function () { requestAnimationFrame(function () { document.documentElement.classList.add('theme-pret'); }); });
 
     el.input.addEventListener('input', onInput);
     el.misalHint.addEventListener('click', fillExample);
