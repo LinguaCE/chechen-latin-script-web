@@ -1395,7 +1395,7 @@ body.web .web-act .web-link[aria-expanded="true"] { background: var(--chip-bg); 
 :root { --outil-bg2: rgba(94, 147, 40, .15); }
 :root[data-theme="dark"] { --outil-bg2: rgba(139, 190, 90, .15); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --outil-bg2: rgba(139, 190, 90, .15); } }
-body.web .out-panel #btnCopy:not(.failed) { background: var(--outil-bg2); box-shadow: none; }
+body.web .out-panel #btnCopy:not(.failed) { background: var(--outil-bg2); border-color: var(--accent-border); box-shadow: none; }
 body.web .out-panel #btnMore:not([aria-expanded="true"]) { background: var(--outil-bg2); }
 body.web #kbCopy:not(.failed), body.web .kb-btn, body.web #srvBtn, body.web #aNon { background: linear-gradient(var(--outil-bg), var(--outil-bg)), var(--n-surface); color: var(--link); }
 body.web .img-close { background: linear-gradient(var(--rouge-bg), var(--rouge-bg)), var(--n-surface); }
