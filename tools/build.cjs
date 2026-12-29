@@ -17,7 +17,7 @@ const vm = require('vm');
 const ROOT = path.resolve(__dirname, '..');
 // CLS_OUT : dossier de sortie alternatif (aperçus) ; par défaut docs/ (le site publié)
 const DOCS = process.env.CLS_OUT ? path.resolve(process.env.CLS_OUT) : path.join(ROOT, 'docs');
-const EXT = process.argv[2] || path.join(ROOT, '..', 'extension-3.1.1');
+const EXT = process.argv[2] || path.join(ROOT, '..', 'extension-3.2.0');
 const TOOLS = __dirname;
 
 const read = (p) => fs.readFileSync(p, 'utf8').replace(/^\uFEFF/, '');
@@ -97,7 +97,7 @@ const LANGS = vm.runInNewContext('(' + take(/const LANGS = (\{[\s\S]*?\n\});/, p
 const ALPHABET = vm.runInNewContext('(' + take(/const ALPHABET = (\[[\s\S]*?\n\]);/, popupJs, 'ALPHABET')[1] + ')');
 // Les textes propres à l'extension (description, signalement, raccourcis…) ne sont pas repris
 const KEEP = ['sub', 'lang', 'cyr', 'lat', 'misal', 'copy', 'ph', 'report', 'reportProblem', 'aboutVersion', 'aboutLicense', 'aboutContact',
-  'alpha', 'alphaPh', 'alphaShift', 'alphaLock', 'alphaSpace', 'alphaBack', 'subCyr', 'alphaClear', 'alphaEng', 'alphaW', 'theme', 'themeAuto', 'themeLight', 'themeDark',
+  'alpha', 'alphaPh', 'alphaShift', 'alphaLock', 'alphaSpace', 'alphaBack', 'subCyr', 'alphaClear', 'alphaEng', 'alphaW', 'theme', 'themeAuto', 'themeLight', 'themeDark', 'themeNB',
   'share', 'shareLink', 'shareProject', 'shareMore', 'copyBoth'];
 const T2 = {};
 Object.keys(T).forEach((l) => { T2[l] = {}; KEEP.forEach((k) => { if (!(k in T[l])) throw new Error('Clé manquante ' + l + '.' + k); T2[l][k] = T[l][k]; }); });

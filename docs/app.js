@@ -63,7 +63,7 @@
 
   var el = {};
   ['input', 'lblCyr', 'lblLat', 'lblMisal', 'lblCopy', 'misalHint', 'outBlock', 'output', 'btnCopy', 'sub',
-   'verFoot', 'lblLicense', 'lblContact', 'aboutLicense', 'aboutContact', 'privacyLink', 'themeSeg', 'srvMsg', 'srvText', 'srvBtn', 'btnAccord',
+   'verFoot', 'lblLicense', 'lblContact', 'aboutLicense', 'aboutContact', 'privacyLink', 'themeSeg', 'btnNB', 'srvMsg', 'srvText', 'srvBtn', 'btnAccord',
    'accord', 'aTitre', 'aIntro', 'aEnvoiT', 'aEnvoi', 'aJamaisT', 'aJamais', 'aSug', 'aSugL', 'aSugNote', 'aGardeT', 'aGarde', 'aTotaux', 'aRefus', 'aChange', 'aOui', 'aNon', 'aPolitique',
    'btnReport', 'lblReport', 'btnReportProblem', 'reportNote',
    'btnShare', 'lblShare', 'shareMenu', 'btnShareProject', 'shareMenuProject',
@@ -72,7 +72,7 @@
   ].forEach(function (id) { el[id] = document.getElementById(id); });
   el.langItems = Array.prototype.slice.call(document.querySelectorAll('.lang-item[data-lang]'));
 
-  var state = { lang: DEFAULT_LANGUAGE, shift: false, lock: false, theme: 'auto', dir: 'cl' };   // cl : cyrillique → latin ; lc : latin → cyrillique
+  var state = { lang: DEFAULT_LANGUAGE, shift: false, lock: false, theme: 'auto', nb: false, dir: 'cl' };   // cl : cyrillique → latin ; lc : latin → cyrillique
 
   // ---------- Langue ----------
   function pickInitialLang() {
@@ -108,8 +108,21 @@
     if (m === 'auto') document.documentElement.removeAttribute('data-theme');
     else document.documentElement.setAttribute('data-theme', m);
     lsSet(THEME_CACHE_KEY, m);
+    barreNavigateur();
+    updateThemeUI();
+  }
+  function barreNavigateur() {
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', effectiveDark() ? '#2A3322' : '#E3ECDB');
+    if (meta) meta.setAttribute('content', state.nb ? (effectiveDark() ? '#2A2A2A' : '#F2F2F2') : (effectiveDark() ? '#2A3322' : '#E3ECDB'));
+  }
+  // Noir et blanc (3.2) : réglage à part, qui vaut pour le mode clair comme pour le mode sombre ; les couleurs LinguaCE restent celles de départ
+  function applyNB(on, doux) {
+    if (doux && !!on !== state.nb) themeDoux();
+    state.nb = !!on;
+    if (state.nb) document.documentElement.setAttribute('data-couleurs', 'nb');
+    else document.documentElement.removeAttribute('data-couleurs');
+    lsSet('clsNB', state.nb ? '1' : '0');
+    barreNavigateur();
     updateThemeUI();
   }
 
@@ -117,6 +130,9 @@
     if (!el.themeSeg) return;
     var t = T[state.lang] || T[DEFAULT_LANGUAGE];
     var names = { auto: t.themeAuto, light: t.themeLight, dark: t.themeDark };
+    el.btnNB.title = t.themeNB;
+    el.btnNB.setAttribute('aria-label', t.themeNB);
+    el.btnNB.setAttribute('aria-pressed', state.nb ? 'true' : 'false');
     el.themeSeg.title = t.theme + ' : ' + names[state.theme];
     el.themeSeg.setAttribute('aria-label', t.theme);
     el.themeSeg.style.setProperty('--i', String(THEME_ORDER.indexOf(state.theme)));
@@ -132,6 +148,7 @@
 
   function initThemeSeg() {
     if (!el.themeSeg) return;
+    el.btnNB.addEventListener('click', function () { applyNB(!state.nb, true); });
     el.themeSeg.addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('[data-theme-val]') : null;
       if (b) applyTheme(b.getAttribute('data-theme-val'), true);
@@ -1268,6 +1285,7 @@
     initServer();
     initThemeSeg();
     applyTheme(lsGet(THEME_CACHE_KEY));
+  applyNB(lsGet('clsNB') === '1');
   // le bon mode est en place : les changements suivants se feront en douceur
   requestAnimationFrame(function () { requestAnimationFrame(function () { document.documentElement.classList.add('theme-pret'); }); });
 
