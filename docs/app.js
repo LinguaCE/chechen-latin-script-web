@@ -101,9 +101,19 @@
     clearTimeout(themeDouxT);
     themeDouxT = setTimeout(function () { document.documentElement.classList.remove('theme-doux'); }, 450);
   }
+  // L'icône du mode choisi fait un petit geste (feuille de style, « joue ») ; rien à l'ouverture du site ni avec « réduire les animations »
+  function jouerIcone(b) {
+    var s = b && b.querySelector('svg');
+    if (!s || !motionOK()) return;
+    s.classList.remove('joue');
+    void s.getBoundingClientRect(); // repart du début si on reclique aussitôt
+    s.classList.add('joue');
+    clearTimeout(s._joueT);
+    s._joueT = setTimeout(function () { s.classList.remove('joue'); }, 900);
+  }
   function applyTheme(mode, doux) {
     var m = (mode === 'light' || mode === 'dark') ? mode : 'auto';
-    if (doux && m !== state.theme) themeDoux();
+    if (doux && m !== state.theme) { themeDoux(); if (el.themeSeg) jouerIcone(el.themeSeg.querySelector('[data-theme-val="' + m + '"]')); }
     state.theme = m;
     if (m === 'auto') document.documentElement.removeAttribute('data-theme');
     else document.documentElement.setAttribute('data-theme', m);
@@ -117,7 +127,7 @@
   }
   // Noir et blanc (3.2) : réglage à part, qui vaut pour le mode clair comme pour le mode sombre ; les couleurs LinguaCE restent celles de départ
   function applyNB(on, doux) {
-    if (doux && !!on !== state.nb) themeDoux();
+    if (doux && !!on !== state.nb) { themeDoux(); jouerIcone(el.btnNB); }
     state.nb = !!on;
     if (state.nb) document.documentElement.setAttribute('data-couleurs', 'nb');
     else document.documentElement.removeAttribute('data-couleurs');

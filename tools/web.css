@@ -694,3 +694,26 @@ body.web .lang-btn:hover, body.web .lang-btn[aria-expanded="true"] { background:
 .nb-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
 @media (pointer: coarse) { .nb-btn { width: 48px; height: 48px; } .nb-btn svg { width: 21px; height: 21px; } }
 @media (max-width: 480px) { .nb-btn { width: 56px; height: 56px; } }
+
+/* Icônes des modes : les gestes de l'extension 3.3. Au survol, transform ; au choix (« joue », app.js), rotate et scale, qui s'y ajoutent.
+   Les quatre icônes sont toujours visibles : le geste part de l'icône telle qu'on la voit et y revient, sans la faire disparaître. */
+@media (prefers-reduced-motion: no-preference) {
+  .theme-seg svg *, .nb-btn svg * { transform-box: view-box; transform-origin: 50% 50%; transition: transform .45s cubic-bezier(.34, 1.35, .64, 1); }
+  .theme-seg [data-theme-val="light"] svg.joue path { animation: seg-rayons .65s ease-in-out; }
+  .theme-seg [data-theme-val="light"] svg.joue circle { animation: seg-coeur .65s ease-in-out; }
+  .theme-seg [data-theme-val="dark"] svg.joue path { animation: seg-lune .75s ease-in-out; }
+  .theme-seg [data-theme-val="auto"] svg.joue path { animation: seg-tour .7s cubic-bezier(.4, 0, .2, 1); }
+  .nb-btn svg.joue path { animation: seg-coeur .7s ease-in-out; }
+  .nb-btn svg.joue path + path { animation: seg-coeur .7s ease-in-out, seg-goutte .7s ease-in-out; }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .theme-seg [data-theme-val="light"]:hover svg path { transform: rotate(45deg); }
+  .theme-seg [data-theme-val="dark"]:hover svg path { transform: rotate(-22deg); }
+  .theme-seg [data-theme-val="auto"]:hover svg path { transform: rotate(180deg); }
+  .nb-btn:hover svg path + path { transform: scaleX(-1); }
+}
+@keyframes seg-rayons { 40% { rotate: 70deg; scale: .35; } 100% { rotate: 180deg; } }
+@keyframes seg-coeur { 40% { scale: .82; } }
+@keyframes seg-lune { 30% { rotate: -38deg; } 65% { rotate: 16deg; } }
+@keyframes seg-tour { 100% { rotate: 360deg; } }
+@keyframes seg-goutte { 0%, 100% { clip-path: inset(0 0 0 0); } 40%, 48% { clip-path: inset(100% 0 0 0); } }
